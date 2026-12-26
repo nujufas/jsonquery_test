@@ -114,6 +114,8 @@ ${PAPERCLIP_X}            238
 ${WS_SOURCE_PASTE_X}      490
 ${WS_SOURCE_PASTE_Y}      400
 @{WS_SOURCE_PANEL}        256    156    470    579
+# The Source's hint, `Paste JSON here…`, while nothing is in the box.
+@{WS_SOURCE_HINT}         264    176    300    24
 @{WS_RESULTS_PANEL}       728    156    472    579
 # A point in the middle of the Results, which is nothing that a row can be put on.
 ${WS_RESULTS_X}           960
@@ -802,6 +804,65 @@ Carry Row To
     ${y1}=    Row Y    ${from}
     Mouse Down At    ${WS_ROW_X}    ${y1}
     Move Mouse Slowly To    ${x}    ${y}    duration=0.6
+
+Outline Should Be Lit
+    [Documentation]    The rectangle (left, top, right, bottom: points of the window) has the bright outline that a place has while an item
+    ...    that is carried would be opened there, on each of its four edges (read in strips of 3 points just inside it, the line being 1.5 points wide, in the middle of each edge,
+    ...    away from the corners; a neighbour that shares an edge is not read as lit by it).
+    [Arguments]    ${left}    ${top}    ${right}    ${bottom}
+    ${mx}=    Evaluate    min(30, (int(${right}) - int(${left})) // 4)
+    ${my}=    Evaluate    min(30, (int(${bottom}) - int(${top})) // 4)
+    ${w}=    Evaluate    int(${right}) - int(${left}) - 2 * ${mx}
+    ${h}=    Evaluate    int(${bottom}) - int(${top}) - 2 * ${my}
+    ${x}=    Evaluate    int(${left}) + ${mx}
+    ${y}=    Evaluate    int(${top}) + ${my}
+    ${t}=    Evaluate    max(int(${top}), 0)
+    ${b}=    Evaluate    int(${bottom}) - 3
+    ${l}=    Evaluate    max(int(${left}), 0)
+    ${r}=    Evaluate    min(int(${right}) - 3, 1197)
+    Region Should Contain Color    ${x}    ${t}    ${w}    3    192    222    255    tolerance=10    msg=Not outlined above
+    Region Should Contain Color    ${x}    ${b}    ${w}    3    192    222    255    tolerance=10    msg=Not outlined under
+    Region Should Contain Color    ${l}    ${y}    3    ${h}    192    222    255    tolerance=10    msg=Not outlined at the left
+    Region Should Contain Color    ${r}    ${y}    3    ${h}    192    222    255    tolerance=10    msg=Not outlined at the right
+
+Outline Should Not Be Lit
+    [Documentation]    None of the four edges of the rectangle has the outline (see `Outline Should Be Lit`).
+    [Arguments]    ${left}    ${top}    ${right}    ${bottom}
+    ${mx}=    Evaluate    min(30, (int(${right}) - int(${left})) // 4)
+    ${my}=    Evaluate    min(30, (int(${bottom}) - int(${top})) // 4)
+    ${w}=    Evaluate    int(${right}) - int(${left}) - 2 * ${mx}
+    ${h}=    Evaluate    int(${bottom}) - int(${top}) - 2 * ${my}
+    ${x}=    Evaluate    int(${left}) + ${mx}
+    ${y}=    Evaluate    int(${top}) + ${my}
+    ${t}=    Evaluate    max(int(${top}), 0)
+    ${b}=    Evaluate    int(${bottom}) - 3
+    ${l}=    Evaluate    max(int(${left}), 0)
+    ${r}=    Evaluate    min(int(${right}) - 3, 1197)
+    Region Should Not Contain Color    ${x}    ${t}    ${w}    3    192    222    255    tolerance=10    msg=Outlined above
+    Region Should Not Contain Color    ${x}    ${b}    ${w}    3    192    222    255    tolerance=10    msg=Outlined under
+    Region Should Not Contain Color    ${l}    ${y}    3    ${h}    192    222    255    tolerance=10    msg=Outlined at the left
+    Region Should Not Contain Color    ${r}    ${y}    3    ${h}    192    222    255    tolerance=10    msg=Outlined at the right
+
+Carried Label Should Say
+    [Documentation]    What the label beside the pointer (at x, y of the window) says, as OCR reads it: a regular expression, waited for.
+    [Arguments]    ${x}    ${y}    ${pattern}
+    ${top}=    Evaluate    int(${y}) + 6
+    Wait Until Region Matches    ${x}    ${top}    340    60    ${pattern}    timeout=5
+
+Carried Label Should Not Say
+    [Arguments]    ${x}    ${y}    ${text}
+    ${top}=    Evaluate    int(${y}) + 6
+    Region Should Not Contain Text    ${x}    ${top}    340    60    ${text}
+
+Source Should Have No Document
+    [Documentation]    The Source's box still has its hint (read on its own line, where OCR reads it better than in the whole panel).
+    Wait Until Keyword Succeeds    4x    0.5s    Region Should Contain Text    @{WS_SOURCE_HINT}    JSON here
+
+Let Go And Look Away
+    [Documentation]    The button is let go where the pointer is, and the pointer taken off to the middle of the window.
+    Mouse Up
+    Sleep    0.8s
+    Move Mouse To    600    400
 
 Query Pane Should Be Lit
     [Documentation]    The Query pane has the bright outline that a folder has while a row that is carried would go into it, round

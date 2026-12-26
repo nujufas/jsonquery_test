@@ -16,7 +16,7 @@ keyboard_shortcuts,saving}/`. Run any of them, or all of them, via
 baseline; the third pass added 17 more query-correctness cases to
 `query_engines`, below.)
 
-**Status as of 2026-11-14 (night): 32 suites, 1316 test cases** — the tutorial has two tabs of help after Tools: **AI assistants** (in the builds with the MCP server: what MCP is and the server's 27 tools, starting it, adding it to Claude Code, Claude Desktop, VS Code, QuickAI and other assistants, with pictures of them at work, what to ask) and **General**, last (the command line, the keys, big files, the Workspace, where to read more); a command in a lesson has a Copy button ([19_tutorial_pages.md](19_tutorial_pages.md), "The help tabs"). `suites/tutorial_pages/tutorial_help.robot` is new: TC-TUT-075 to 094. The cases do what the help says — a command copied with its Copy button is run as the app's command line (`Shell Words`), a link is followed to the stand-in for the browser, F1 is pressed — and check what it says of the server against the server: its tools, its address, the tokens it takes before a question (`Mcp Characters Before A Question`). A picture is a bright block with its caption under it (`Find Bright Blocks`, `Picture Caption Should Be Read`); the tools' names, on chips, are read with the chips' grey made black and compared closely (`Words Not Read`). `State When Loaded` and the keywords like it are in `mcp.resource` now, for this suite and the command line's; `run.sh` builds the app without the server for a run that takes `suites/tutorial_pages/` in. The runs, on the debug build: the new suite 13 of 20 the first time (OCR's "QuickAl" and "Generel", the tools' names on their chips, a caption beside a picture; and a pipe split inside a quoted query), then 20 of 20; with the app at 0.6.0, the tutorial's three suites 81 of 81, the satellites and the command line 60 of 60 (the command line's with the keywords it takes from `mcp.resource` now), the MCP panel 38 of 38, and the new suite with the Tools docked (the main view's pass) 16 of 16. **34 faults put into the app one at a time, all killed.** **The cases found two faults of the app**: the About button in General's *Read more* was `ⓘ`, which no font of the window has, drawn as an empty box (seen in the first pictures of the tab; it is `ℹ` now, and a test of the app checks every character of the tutorial against the fonts it is drawn in), and the build without the server linked to the MCP server's page (TC-TUT-093).
+**Status as of 2026-12-26: 32 suites, 1380 test cases** (the 64 cases of items put down on the window, TC-WSP-348 to 411, are at the end of the list below; the status text that follows is of 2026-11-14)<br>**Status as of 2026-11-14 (night): 32 suites, 1316 test cases** — the tutorial has two tabs of help after Tools: **AI assistants** (in the builds with the MCP server: what MCP is and the server's 27 tools, starting it, adding it to Claude Code, Claude Desktop, VS Code, QuickAI and other assistants, with pictures of them at work, what to ask) and **General**, last (the command line, the keys, big files, the Workspace, where to read more); a command in a lesson has a Copy button ([19_tutorial_pages.md](19_tutorial_pages.md), "The help tabs"). `suites/tutorial_pages/tutorial_help.robot` is new: TC-TUT-075 to 094. The cases do what the help says — a command copied with its Copy button is run as the app's command line (`Shell Words`), a link is followed to the stand-in for the browser, F1 is pressed — and check what it says of the server against the server: its tools, its address, the tokens it takes before a question (`Mcp Characters Before A Question`). A picture is a bright block with its caption under it (`Find Bright Blocks`, `Picture Caption Should Be Read`); the tools' names, on chips, are read with the chips' grey made black and compared closely (`Words Not Read`). `State When Loaded` and the keywords like it are in `mcp.resource` now, for this suite and the command line's; `run.sh` builds the app without the server for a run that takes `suites/tutorial_pages/` in. The runs, on the debug build: the new suite 13 of 20 the first time (OCR's "QuickAl" and "Generel", the tools' names on their chips, a caption beside a picture; and a pipe split inside a quoted query), then 20 of 20; with the app at 0.6.0, the tutorial's three suites 81 of 81, the satellites and the command line 60 of 60 (the command line's with the keywords it takes from `mcp.resource` now), the MCP panel 38 of 38, and the new suite with the Tools docked (the main view's pass) 16 of 16. **34 faults put into the app one at a time, all killed.** **The cases found two faults of the app**: the About button in General's *Read more* was `ⓘ`, which no font of the window has, drawn as an empty box (seen in the first pictures of the tab; it is `ℹ` now, and a test of the app checks every character of the tutorial against the fonts it is drawn in), and the build without the server linked to the MCP server's page (TC-TUT-093).
 
 **Status as of 2026-11-14 (evening): 32 suites, 1296 test cases** — the app takes a command line: a document to open (a file, by a relative or a full path or a `file://` address; a web address; what is piped in, `-`), a query run on it once it has loaded (`--query` with or without `--lang`, `--pointer`, a file of a query beside it), several documents for Merge's list, and a tool's page filled with files and run (`--diff`, `--merge`, `--patch`, `--validate`, `--format`, `--create-schema`); `--help`, `--version` and a command line that cannot be done print and open no window ([27_command_line.md](27_command_line.md)). `suites/command_line/` is new: TC-CLI-001 to 025. `Launch Jsonquery App` takes `args`, `cwd` (with `$PWD`, as a shell has it) and `stdin_text`; `Run Jsonquery Command Line` runs what should only print, where a window would keep it running and fail the case. The runs, on the debug build: the suite 16 of 25 the first time (five cases did not find their new keyword, which lacked its decorator; two read `in_front`, which names a tool only when the Tools are docked; one copied an empty Source field, which copies nothing; and TC-CLI-007 found the fault below), then 25 of 25. **20 faults put into the app one at a time, all killed**: `--version` opening the window, the build without the server not saying so, the help without `--pointer`, an option that is not one taken for a file, the exit status 1, no check for a terminal behind `-`, a relative path not made whole, the query not run after the load, `--lang` not picking the language, `--pointer` not picking Pointer, a file of a query not read, nothing read from the pipe, a large pipe never kept on disk, a web address taken for a file, a `file://` address not decoded, several documents merged at once, Diff not run, Validate's boxes swapped, Merge not run, a tool's page not shown. **The cases found a fault of the app**: a relative path was made whole from the folder as the system names it, its links resolved (`/run/media/…`), where the shell that started the app names it through the link; the app takes `$PWD` now when it is the same folder (with a test of the app).
 
@@ -1397,7 +1397,7 @@ engine edge) are covered by `cargo test`.
 | TC-WSP-126 | A Row Put Down On A Shut Folder Goes In And The Folder Opens To Show It | P1 | **Passing** | `suites/workspace/` |
 | TC-WSP-271 | A Query Carried Onto The Query Pane Lights It, Says What It Opens As, And Is Opened When It Is Let Go | P1 | **Passing** | `suites/workspace/` |
 | TC-WSP-272 | Each Language Is Opened In Its Own Engine, As A Double Click Opens It | P2 | **Passing** | `suites/workspace/` |
-| TC-WSP-273 | A Schema Or A Patch Carried Onto The Query Pane Is Not Lit And Is Not Opened | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-273 | A Schema Or A Patch Carried Onto The Query Pane Is Not Put In The Box, It Goes To Its Tool | P1 | **Passing** | `suites/workspace/` |
 | TC-WSP-274 | A Folder Carried Onto The Query Pane Is Not Lit And Is Not Opened | P2 | **Passing** | `suites/workspace/` |
 | TC-WSP-275 | A Document Carried Onto The Query Pane Is Not Lit And Is Not Opened | P2 | **Passing** | `suites/workspace/` |
 | TC-WSP-276 | Escape While A Query Is Over The Query Pane Opens Nothing | P1 | **Passing** | `suites/workspace/` |
@@ -1534,17 +1534,81 @@ engine edge) are covered by `cargo test`.
 | TC-WSP-241 | An Item Opened From The Pane Goes To The Query Pane That Is In Its Own Window | P2 | **Passing** | `suites/workspace/` |
 | TC-WSP-242 | A Document Opened From The Pane Goes To The Source Pane That Is In Its Own Window | P2 | **Passing** | `suites/workspace/` |
 | TC-WSP-283 | A Query File Dropped On The Query Pane That Is In Its Own Window Goes In The Box There | P2 | **Passing** | `suites/workspace/` |
-| TC-WSP-284 | A Query Carried Out Of The List Opens Nothing While The Query Pane Is In A Window Of Its Own | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-284 | A Query Carried Out Of The List Is Opened In The Window Of The Query Pane That Was Popped Out | P2 | **Passing** | `suites/workspace/` |
 | TC-WSP-210 | With The Tools Docked The Pane Is Under The Row Of Tabs | P1 | **Passing** | `suites/workspace/` |
 | TC-WSP-211 | The Chips Stay As They Are Whatever Page Comes In Front | P1 | **Passing** | `suites/workspace/` |
 | TC-WSP-212 | A Chip That Was Picked By Hand Stays While The Same Page Is In Front | P2 | **Passing** | `suites/workspace/` |
 | TC-WSP-279 | With The Page Of A Tool In Front The Status Bar Has The Button First And The Text Of The Page After It | P1 | **Passing** | `suites/workspace/` |
 | TC-WSP-280 | With The Page Of A Tool In Front A Query File Dropped On The Window Is The Page's And Not The Query Box's | P1 | **Passing** | `suites/workspace/` |
-| TC-WSP-281 | With The Page Of A Tool In Front A Query Carried Out Of The List Has No Query Pane To Go On | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-281 | With The Page Of A Tool In Front A Query Carried Out Of The List Is Opened On The Page, Which Brings The Query Tab Forward | P1 | **Passing** | `suites/workspace/` |
 | TC-WSP-282 | A Query Opened From The List While The Page Of A Tool Is In Front Brings The Json Query Tab Forward | P1 | **Passing** | `suites/workspace/` |
 | TC-WSP-336 | With The Tools Docked The URLs Chip Is Where It Is Under The Row Of Tabs And Narrows The List | P2 | **Passing** | `suites/workspace/` |
 | TC-WSP-337 | A Web Address Opened From The List While The Page Of A Tool Is In Front Brings The Json Query Tab Forward And Loads It | P1 | **Passing** | `suites/workspace/` |
 | TC-WSP-347 | A Schema Opened From The List Brings Validate Forward And Leaves The Chips As They Were | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-348 | A Document Put Down On Format's Input Is Outlined, Said And Opened There | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-349 | A Document Put Down On Format's Input Can Be Formatted | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-350 | A Document Put Down On Validate's Document Box Goes In That Box And The Schema Box Is Not Lit | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-351 | A Document Put Down On Validate's Schema Box Goes In The Schema Box, Which Takes JSON, And Not In The Document Box | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-352 | A Document Put Down On Patch's Document Box Goes In That Box | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-353 | A Document Put Down On Patch's Patch Box Goes In The Patch Box | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-354 | A Document Put Down On Create Schema's Document Box Goes In It | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-355 | A Document Put Down On Diff's Left Side Goes In The Left Side | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-356 | A Document Put Down On Diff's Right Side While The Left Is Empty Goes In The Right Side, Not In The First Empty One | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-357 | Two Documents Put Down On The Two Sides Of Diff Are Where They Were Put, In Either Order | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-358 | A Document Put Down On A Box That Has One Replaces It | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-359 | A Document Put Down On Merge Is Added To Its List, Once, And The Page Is Outlined | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-360 | A Document Put Down On A Page Off Its Boxes Is Taken By The Page, The Page Outlined | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-361 | A Document Put Down Off The Boxes Of Validate Goes In Its Document Box | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-362 | Escape While A Document Is Over A Box Puts It Down: Nothing Is Outlined And Nothing Is Opened | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-363 | A Document Taken Over A Box And Back Over A Folder Is Moved As Before | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-364 | A Document Let Go Over The Pane Itself Is Put Nowhere | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-365 | A Folder Put Down On A Box Is Put Nowhere | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-366 | A Schema Put Down On A Box Of Another Page Goes To Validate's Schema Box, Without Its Sample | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-367 | A Patch Put Down On A Box Of Another Page Goes To Patch's Patch Box, Without Its Sample | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-368 | A Schema Put Down On Validate's Own Document Box Is Still The Schema | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-390 | A Document Put Down Where A Box Was, On A Page Of Diff That Has No Box, Goes To The Page | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-369 | A Query Put Down On A Box Is Opened As The Query On The Json Query Tab | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-370 | A Document Put Down On The Source's Row Is The Source | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-371 | A Document Put Down On The Query Pane Or The Results Is Put Nowhere | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-391 | A Document Put Down On The Source's Panel Is The Source, The Panel Outlined | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-392 | A Document Put Down On The Source's Panel While It Shows Its Text Is The Source, Shown As Text | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-393 | A Document Put Down On The Title Or A Button Of The Source's Panel Is The Source, Not A Click | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-394 | The Edges Of The Source's Panel Take A Document And The Points Just Outside Them Do Not | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-395 | A Second Document Put Down On The Source's Panel Replaces The First | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-396 | The Outline Follows The Pointer From The Panel To The Results, The Row And Back, And Opens Where It Is Let Go | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-397 | A Document Taken Quickly To The Source's Panel And Let Go At Once Is The Source | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-398 | A Query Put Down On The Source's Panel Is Put Nowhere | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-399 | A Schema Put Down On The Source's Panel Brings Validate Forward With It | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-400 | A Folder Put Down On The Source's Panel Is Put Nowhere | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-401 | Escape While A Document Is Over The Source's Panel Opens Nothing | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-402 | A Document Put Down On The Source's Panel Is Not Moved Or Changed In The Workspace | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-403 | With The Results In A Window Of Their Own The Source's Panel Is All The Room, And All Of It Takes A Document | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-404 | With The Source In A Window Of Its Own Only The Row Takes A Document, And The Source's Window Has It | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-405 | A Web Address Put Down On The Source's Panel Is Loaded As The Source | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-406 | A Document Put Down On The Source's Panel Is Outlined There, Said, And Is The Source | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-407 | A Second Document Put Down On The Source's Panel Replaces The First | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-408 | Escape While A Document Is Over The Source's Panel Opens Nothing | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-409 | A Query Put Down On The Source's Panel Is Put Nowhere | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-410 | A Document Put Down On The Source's Panel Is The Source While The Query Pane Is In A Window Of Its Own | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-411 | A Web Address Put Down On The Source's Panel Is Loaded As The Source | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-372 | A Query Put Down On The Query Pane Of The Json Query Tab Is Outlined In The Pane Alone | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-373 | A Query Put Down On The Source's Row Is Put Nowhere | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-374 | A Schema Put Down On The Json Query Tab Brings Validate Forward With It | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-375 | A Query That Has A Sample Is Opened Alone When It Is Put Down: The Source Is Left As It Was | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-376 | A Document Put Down On The Source's Row Is Outlined There, Said, And Is The Source | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-377 | A Document Put Down On The Source's Row Replaces The Source, As A Double Click Does | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-378 | A Document Put Down On The Query Pane Or The Results Is Put Nowhere | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-379 | Escape While A Document Is Over The Source's Row Opens Nothing | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-380 | A Query Put Down On The Source's Row Or On The Results Is Put Nowhere | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-381 | A Schema Put Down Anywhere On The Window Is Outlined All Over And Opens In Validate, Without Its Sample | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-382 | A Schema Put Down On The Source's Row Goes To Validate Too, The Row Not Being Its Place | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-383 | A Patch Put Down On The Source Goes To Patch's Patch Box, Without Its Sample | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-384 | A Schema Put Down Again Replaces The Schema In Validate | P3 | **Passing** | `suites/workspace/` |
+| TC-WSP-385 | A Folder Put Down On The Window Is Put Nowhere | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-386 | A Document Put Down On The Source's Row Is The Source While The Query Pane Is In A Window Of Its Own | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-387 | A Web Address Put Down On The Source's Row Is Loaded As The Source | P1 | **Passing** | `suites/workspace/` |
+| TC-WSP-388 | A Web Address Put Down On The Results Loads Nothing | P2 | **Passing** | `suites/workspace/` |
+| TC-WSP-389 | A Query Is Put Down Anywhere In The Window When The Query Pane Is In A Window Of Its Own | P2 | **Passing** | `suites/workspace/` |
 | TC-WSP-339 | A Document Opened From The List With Validate In Front Goes In Its Document Box | P1 | **Passing** | `suites/workspace/` |
 | TC-WSP-340 | A Document Opened From The List With Format In Front Goes In Its Input Box, Ready To Format | P1 | **Passing** | `suites/workspace/` |
 | TC-WSP-341 | A Document Opened From The List With Diff In Front Goes In Its Left Side, And The Next In Its Right | P1 | **Passing** | `suites/workspace/` |

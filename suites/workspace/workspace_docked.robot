@@ -100,22 +100,24 @@ TC-WSP-280 With The Page Of A Tool In Front A Query File Dropped On The Window I
     Show Docked Tab    json
     Query Box Should Be Empty
 
-TC-WSP-281 With The Page Of A Tool In Front A Query Carried Out Of The List Has No Query Pane To Go On
-    [Documentation]    The Query pane is the Json Query tab's: with a page in front there is none to put a query down on, so the row
-    ...    is not opened, nothing is said that it would be, and it stays where it is.
+TC-WSP-281 With The Page Of A Tool In Front A Query Carried Out Of The List Is Opened On The Page, Which Brings The Query Tab Forward
+    [Documentation]    The Query pane is the Json Query tab's, and a query belongs there: put down on the page of a tool, the whole page is
+    ...    outlined, the label says it would be opened as the query, and let go the Json Query tab is shown with the query in its box.
     [Tags]    p1
     Show Docked Tab    format
     Set Layout Shift    ${DY}
     ${index}=    Workspace Index
     Carry Row To    ${ROW_LOGINS}    ${QUERY_PANE_X}    ${QUERY_PANE_Y}
-    ${top}=    Evaluate    ${QUERY_PANE_Y} + 6
-    Region Should Not Contain Text    ${QUERY_PANE_X}    ${top}    340    60    as the query
+    Without Layout Shift    Outline Should Be Lit    256    23    1200    777
+    ${at}=    Evaluate    ${QUERY_PANE_Y} + ${DY}
+    Without Layout Shift    Carried Label Should Say    ${QUERY_PANE_X}    ${at}    Open .{0,2}[lI|1]ogins.{0,2} ?as ?the ?query
     Mouse Up
     Sleep    0.8s
     Move Mouse To    600    400
-    Workspace Files Should Not Have Changed    ${index}
+    Docked Tab Should Be Selected    json
     Show Docked Tab    json
-    Query Box Should Be Empty
+    Query Box Should Hold    ${LOGINS_TEXT}
+    Workspace Files Should Not Have Changed    ${index}
 
 TC-WSP-282 A Query Opened From The List While The Page Of A Tool Is In Front Brings The Json Query Tab Forward
     [Documentation]    The Query pane is the Json Query tab's: a double click on a query shows that tab and puts the query in its

@@ -48,11 +48,20 @@ through. What is in it:
   label beside the pointer says where (`Move “scratch” into “Logs / Errors”`), a shut folder that it rests on opens
   after 0.7 s, the list scrolls near its top or foot, and Escape, a release outside the list or over the folder it is
   in does nothing. The move is the menu's *Move to*: the item keeps its id and its SHA-256.
-- **A query carried onto the query pane**: a query row that is carried over the Query pane lights the pane, the label
-  beside the pointer says `Open “logins” as the query`, and let go there the query is opened as a double click opens it
-  (the text, the language, the item picked, the Query row says where the box came from). A schema, a patch, a document, a web
-  address and a folder are not opened that way; there is no such pane to put a query on with the page of a tool in front or the Query
-  pane in a window of its own.
+- **An item carried out of the list onto the window**: a row that is carried over the window beside the list lights the
+  place where it belongs (a bright outline, as a folder has while a row would go into it), the label beside the pointer says
+  what letting go would do, and let go there the item is opened as a double click on it opens it — **without its sample**
+  (a sample is the other way to open it, the button under the list). A **query** goes on the Query pane (`Open “logins” as the
+  query`; with the pane in a window of its own, or the page of a tool in front, anywhere in the main window, and the Json Query
+  tab comes forward), a **document** on the Source's row (`Open “people” as the Source`) or, with the page of a tool in front, on
+  **the box of that page that takes JSON** it is put down on — Format's Input, the Left and the Right side of Diff, the Document and
+  the Schema box of Validate, the Document and the Patch box of Patch, Create Schema's Document (`Open “people” in the Schema box`)
+  — and, off the boxes (the row of commands, a page of Diff that draws none, Merge, whose list is the whole page), on the page,
+  which takes it as a double click does; a **schema** and a **patch** anywhere in the window beside the list, which shows the
+  page of their tool with the schema in its schema box and the patch in its patch box (`Use “orders” as the schema`); a **web
+  address** on the Source's row (`Load “feed” from the web`). A folder is not put down on the window, and a document is put
+  nowhere but the Source's row on the Json Query tab (not the Query pane, the Source's panel, the Results). The window beside the
+  list is not the pane: over the pane itself a row is only moved. Escape puts the row back.
 - **A query file dropped on the window**: a file whose name ends `.jq`, `.jsonpath`, `.jmespath` or `.jsonptr` (whatever
   the case, hidden or not) is the query: its text goes in the box, in its language, and what was there is gone; any other
   file is opened as the Source, as it always was, and several go to Merge. The window is not told where in it a file is
@@ -360,13 +369,13 @@ store's every refusal) is checked there, in the app repository; what these cases
 | TC-WSP-125 | A Folder Cannot Be Moved Into Itself In The Menu | P3 |
 | TC-WSP-126 | A Row Put Down On A Shut Folder Goes In And The Folder Opens To Show It | P1 |
 
-### A query carried onto the Query pane (`suites/workspace/workspace_carry.robot`, 10 cases)
+### A query carried onto the Query pane (`suites/workspace/workspace_carry.robot`, 10 cases; the other items put down on the window are in the two sections after it)
 
 | ID | Title | Priority |
 |---|---|---|
 | TC-WSP-271 | A Query Carried Onto The Query Pane Lights It, Says What It Opens As, And Is Opened When It Is Let Go | P1 |
 | TC-WSP-272 | Each Language Is Opened In Its Own Engine, As A Double Click Opens It | P2 |
-| TC-WSP-273 | A Schema Or A Patch Carried Onto The Query Pane Is Not Lit And Is Not Opened | P1 |
+| TC-WSP-273 | A Schema Or A Patch Carried Onto The Query Pane Is Not Put In The Box, It Goes To Its Tool | P1 |
 | TC-WSP-274 | A Folder Carried Onto The Query Pane Is Not Lit And Is Not Opened | P2 |
 | TC-WSP-275 | A Document Carried Onto The Query Pane Is Not Lit And Is Not Opened | P2 |
 | TC-WSP-276 | Escape While A Query Is Over The Query Pane Opens Nothing | P1 |
@@ -374,6 +383,96 @@ store's every refusal) is checked there, in the app repository; what these cases
 | TC-WSP-278 | A Press That Is Not Carried Anywhere Opens Nothing | P3 |
 | TC-WSP-290 | A Query That Has A Sample Is Opened Without It When It Is Carried Onto The Query Pane | P2 |
 | TC-WSP-333 | A Web Address Carried Onto The Query Pane Is Not Lit And Is Not Opened | P2 |
+
+### Items put down on the window, with the Tools docked: the boxes of the pages, the Source's panel (`suites/workspace/workspace_put.robot`, 44 cases)
+
+A document put down on a box of the page in front goes in that box (and in no other: Diff's Right side while its Left is empty, Validate's
+and Patch's second box, which a dropped file would not reach), the box outlined and the label naming it. Put down on the page off the
+boxes — over the row of commands, on a page of Diff that has none, on Merge — it goes where a double click puts it. A schema and a patch
+go to their tool's page whichever box they are put down on, a query to the Json Query tab, none with a sample. On the Json Query tab a
+document is put down on the Source: its row or its panel under the Query pane (the one under the pointer is outlined, the Query pane not) and nowhere else on the tab, a query on the Query pane alone. The
+boxes and rows are the app's own layout of the 1200x800 window (`@{ONE_BOX}`, `@{TOP_BOX}`, `@{LEFT_SIDE}`, `@{SOURCE_ROW}` …), the outline is read in
+strips of three points just inside each edge (`Outline Should Be Lit`), the label beside the pointer. After a drop the pointer is taken to the empty part of
+the list, not to the middle of the window: a box that the pointer rests on has a border that OCR reads round, and a body line that OCR reads is a long
+one (`people`'s), so the second document is told by the file's name in the box's title.
+
+| ID | Title | Priority |
+|---|---|---|
+| TC-WSP-348 | A Document Put Down On Format's Input Is Outlined, Said And Opened There | P1 |
+| TC-WSP-349 | A Document Put Down On Format's Input Can Be Formatted | P1 |
+| TC-WSP-350 | A Document Put Down On Validate's Document Box Goes In That Box And The Schema Box Is Not Lit | P1 |
+| TC-WSP-351 | A Document Put Down On Validate's Schema Box Goes In The Schema Box, Which Takes JSON, And Not In The Document Box | P1 |
+| TC-WSP-352 | A Document Put Down On Patch's Document Box Goes In That Box | P1 |
+| TC-WSP-353 | A Document Put Down On Patch's Patch Box Goes In The Patch Box | P1 |
+| TC-WSP-354 | A Document Put Down On Create Schema's Document Box Goes In It | P1 |
+| TC-WSP-355 | A Document Put Down On Diff's Left Side Goes In The Left Side | P1 |
+| TC-WSP-356 | A Document Put Down On Diff's Right Side While The Left Is Empty Goes In The Right Side, Not In The First Empty One | P1 |
+| TC-WSP-357 | Two Documents Put Down On The Two Sides Of Diff Are Where They Were Put, In Either Order | P2 |
+| TC-WSP-358 | A Document Put Down On A Box That Has One Replaces It | P1 |
+| TC-WSP-359 | A Document Put Down On Merge Is Added To Its List, Once, And The Page Is Outlined | P1 |
+| TC-WSP-360 | A Document Put Down On A Page Off Its Boxes Is Taken By The Page, The Page Outlined | P2 |
+| TC-WSP-361 | A Document Put Down Off The Boxes Of Validate Goes In Its Document Box | P2 |
+| TC-WSP-362 | Escape While A Document Is Over A Box Puts It Down: Nothing Is Outlined And Nothing Is Opened | P1 |
+| TC-WSP-363 | A Document Taken Over A Box And Back Over A Folder Is Moved As Before | P1 |
+| TC-WSP-364 | A Document Let Go Over The Pane Itself Is Put Nowhere | P2 |
+| TC-WSP-365 | A Folder Put Down On A Box Is Put Nowhere | P2 |
+| TC-WSP-366 | A Schema Put Down On A Box Of Another Page Goes To Validate's Schema Box, Without Its Sample | P1 |
+| TC-WSP-367 | A Patch Put Down On A Box Of Another Page Goes To Patch's Patch Box, Without Its Sample | P1 |
+| TC-WSP-368 | A Schema Put Down On Validate's Own Document Box Is Still The Schema | P2 |
+| TC-WSP-369 | A Query Put Down On A Box Is Opened As The Query On The Json Query Tab | P1 |
+| TC-WSP-370 | A Document Put Down On The Source's Row Is The Source | P1 |
+| TC-WSP-371 | A Document Put Down On The Query Pane Or The Results Is Put Nowhere | P1 |
+| TC-WSP-391 | A Document Put Down On The Source's Panel Is The Source, The Panel Outlined | P1 |
+| TC-WSP-372 | A Query Put Down On The Query Pane Of The Json Query Tab Is Outlined In The Pane Alone | P1 |
+| TC-WSP-373 | A Query Put Down On The Source's Row Is Put Nowhere | P2 |
+| TC-WSP-374 | A Schema Put Down On The Json Query Tab Brings Validate Forward With It | P1 |
+| TC-WSP-375 | A Query That Has A Sample Is Opened Alone When It Is Put Down: The Source Is Left As It Was | P1 |
+| TC-WSP-390 | A Document Put Down Where A Box Was, On A Page Of Diff That Has No Box, Goes To The Page | P2 |
+| TC-WSP-392 | A Document Put Down On The Source's Panel While It Shows Its Text Is The Source, Shown As Text | P2 |
+| TC-WSP-393 | A Document Put Down On The Title Or A Button Of The Source's Panel Is The Source, Not A Click | P2 |
+| TC-WSP-394 | The Edges Of The Source's Panel Take A Document And The Points Just Outside Them Do Not | P2 |
+| TC-WSP-395 | A Second Document Put Down On The Source's Panel Replaces The First | P1 |
+| TC-WSP-396 | The Outline Follows The Pointer From The Panel To The Results, The Row And Back, And Opens Where It Is Let Go | P1 |
+| TC-WSP-397 | A Document Taken Quickly To The Source's Panel And Let Go At Once Is The Source | P1 |
+| TC-WSP-398 | A Query Put Down On The Source's Panel Is Put Nowhere | P1 |
+| TC-WSP-399 | A Schema Put Down On The Source's Panel Brings Validate Forward With It | P1 |
+| TC-WSP-400 | A Folder Put Down On The Source's Panel Is Put Nowhere | P2 |
+| TC-WSP-401 | Escape While A Document Is Over The Source's Panel Opens Nothing | P1 |
+| TC-WSP-402 | A Document Put Down On The Source's Panel Is Not Moved Or Changed In The Workspace | P1 |
+| TC-WSP-403 | With The Results In A Window Of Their Own The Source's Panel Is All The Room, And All Of It Takes A Document | P2 |
+| TC-WSP-404 | With The Source In A Window Of Its Own Only The Row Takes A Document, And The Source's Window Has It | P2 |
+| TC-WSP-405 | A Web Address Put Down On The Source's Panel Is Loaded As The Source | P1 |
+
+### Items put down on the window, with the Tools in a window: the Source's row, the Tools window, the web address, the Source's panel (`suites/workspace/workspace_put_window.robot`, 20 cases)
+
+With the Tools in a window of their own: a document on the Source's row or panel, which is outlined, and nowhere else (the Query pane and the
+Results take none); a schema or a patch anywhere in the window beside the list, which is outlined all over, and the Tools window comes forward on Validate
+with the schema in its schema box or on Patch with the patch in its patch box, the sample left out (the document box is empty and nothing is checked); a
+web address on the Source's row, which loads it (the case's own server is asked once); a query on the Query pane alone, or, with the pane in a window of its
+own, anywhere in the main window; a folder nowhere.
+
+| ID | Title | Priority |
+|---|---|---|
+| TC-WSP-376 | A Document Put Down On The Source's Row Is Outlined There, Said, And Is The Source | P1 |
+| TC-WSP-377 | A Document Put Down On The Source's Row Replaces The Source, As A Double Click Does | P2 |
+| TC-WSP-378 | A Document Put Down On The Query Pane Or The Results Is Put Nowhere | P1 |
+| TC-WSP-379 | Escape While A Document Is Over The Source's Row Opens Nothing | P1 |
+| TC-WSP-380 | A Query Put Down On The Source's Row Or On The Results Is Put Nowhere | P1 |
+| TC-WSP-381 | A Schema Put Down Anywhere On The Window Is Outlined All Over And Opens In Validate, Without Its Sample | P1 |
+| TC-WSP-382 | A Schema Put Down On The Source's Row Goes To Validate Too, The Row Not Being Its Place | P2 |
+| TC-WSP-383 | A Patch Put Down On The Source Goes To Patch's Patch Box, Without Its Sample | P1 |
+| TC-WSP-384 | A Schema Put Down Again Replaces The Schema In Validate | P3 |
+| TC-WSP-385 | A Folder Put Down On The Window Is Put Nowhere | P2 |
+| TC-WSP-386 | A Document Put Down On The Source's Row Is The Source While The Query Pane Is In A Window Of Its Own | P2 |
+| TC-WSP-387 | A Web Address Put Down On The Source's Row Is Loaded As The Source | P1 |
+| TC-WSP-388 | A Web Address Put Down On The Results Loads Nothing | P2 |
+| TC-WSP-389 | A Query Is Put Down Anywhere In The Window When The Query Pane Is In A Window Of Its Own | P2 |
+| TC-WSP-406 | A Document Put Down On The Source's Panel Is Outlined There, Said, And Is The Source | P1 |
+| TC-WSP-407 | A Second Document Put Down On The Source's Panel Replaces The First | P2 |
+| TC-WSP-408 | Escape While A Document Is Over The Source's Panel Opens Nothing | P1 |
+| TC-WSP-409 | A Query Put Down On The Source's Panel Is Put Nowhere | P2 |
+| TC-WSP-410 | A Document Put Down On The Source's Panel Is The Source While The Query Pane Is In A Window Of Its Own | P2 |
+| TC-WSP-411 | A Web Address Put Down On The Source's Panel Is Loaded As The Source | P1 |
 
 ### A file dropped on the window: the query file (`suites/workspace/workspace_drop.robot`, 25 cases)
 
@@ -533,7 +632,7 @@ store's every refusal) is checked there, in the app repository; what these cases
 | TC-WSP-241 | An Item Opened From The Pane Goes To The Query Pane That Is In Its Own Window | P2 |
 | TC-WSP-242 | A Document Opened From The Pane Goes To The Source Pane That Is In Its Own Window | P2 |
 | TC-WSP-283 | A Query File Dropped On The Query Pane That Is In Its Own Window Goes In The Box There | P2 |
-| TC-WSP-284 | A Query Carried Out Of The List Opens Nothing While The Query Pane Is In A Window Of Its Own | P2 |
+| TC-WSP-284 | A Query Carried Out Of The List Is Opened In The Window Of The Query Pane That Was Popped Out | P2 |
 
 ### With the Tools docked (`suites/workspace/workspace_docked.robot`, 10 cases)
 
@@ -544,7 +643,7 @@ store's every refusal) is checked there, in the app repository; what these cases
 | TC-WSP-212 | A Chip That Was Picked By Hand Stays While The Same Page Is In Front | P2 |
 | TC-WSP-279 | With The Page Of A Tool In Front The Status Bar Has The Button First And The Text Of The Page After It | P1 |
 | TC-WSP-280 | With The Page Of A Tool In Front A Query File Dropped On The Window Is The Page's And Not The Query Box's | P1 |
-| TC-WSP-281 | With The Page Of A Tool In Front A Query Carried Out Of The List Has No Query Pane To Go On | P1 |
+| TC-WSP-281 | With The Page Of A Tool In Front A Query Carried Out Of The List Is Opened On The Page, Which Brings The Query Tab Forward | P1 |
 | TC-WSP-282 | A Query Opened From The List While The Page Of A Tool Is In Front Brings The Json Query Tab Forward | P1 |
 | TC-WSP-336 | With The Tools Docked The URLs Chip Is Where It Is Under The Row Of Tabs And Narrows The List | P2 |
 | TC-WSP-337 | A Web Address Opened From The List While The Page Of A Tool Is In Front Brings The Json Query Tab Forward And Loads It | P1 |
@@ -1054,6 +1153,30 @@ import, the settings) were killed by the tests of the app before any case was wr
 | u58 | the end of a file's name is read in its own case | TC-WSP-303 |
 | u59 | a web address carried over the Query pane is a query | TC-WSP-333 |
 
+#### Items put down on the window
+
+Sixteen faults put into the app one at a time (the harness builds each into a binary of its own and runs the cases meant for it against it; the sources are put
+back), every one **killed** at the first run.
+
+| Mutant | What is broken | Killed by |
+|---|---|---|
+| m01 | a document is put down anywhere in the window, not on the Source's row and panel | TC-WSP-370, 371, 391 |
+| m02 | the boxes of a page are not looked at: a document goes where a double click puts it | TC-WSP-351, 353, 356 |
+| m03 | what is put down is opened with its sample | TC-WSP-366, 367, 375 |
+| m04 | a document put down on Diff goes in the Left side whichever side it is put on | TC-WSP-356 |
+| m05 | a document put down on Validate goes in the Document box whichever box it is put on | TC-WSP-351 |
+| m06 | a document put down on Patch goes in the Document box whichever box it is put on | TC-WSP-353 |
+| m07 | the place where it would be opened is not outlined | TC-WSP-348 |
+| m08 | the label says `area` and not `box` | TC-WSP-351 |
+| m09 | a web address is put down anywhere in the window, not on the Source's row | TC-WSP-387, 388 |
+| m10 | a query has no place but the Query pane (none with the pane in a window of its own) | TC-WSP-389 |
+| m11 | the window beside the list takes in the pane itself | TC-WSP-364 |
+| m12 | a schema or a patch is put on the Query pane alone, not anywhere in the window | TC-WSP-381, 383 |
+| m13 | the boxes of a page that no longer draws them (Diff's other pages) are still places | TC-WSP-390 |
+| m14 | the first box of the page is the place, whichever one the pointer is over | TC-WSP-351, 356 |
+| m15 | the label over Merge does not say the document is added | TC-WSP-359 |
+| m16 | a query is put on the window, not on the Query pane alone, with the pane in the window | TC-WSP-372 |
+
 ## What the cases found
 
 ### Faults of the app
@@ -1128,6 +1251,17 @@ folder).
   drop looks at the end of the name only for a query. Not a case ("Not reachable" below).
 
 ### Faults of the cases
+
+**Items put down on the window** (TC-WSP-273, 281, 284 were changed by the new behaviour; 348 to 390 are new): no fault of the app was found by the
+cases; five of the cases' own were, and went by the first runs. *A strip as thin as a side of the Source's row*: the outline was first read in strips
+that were wider than the row is high (24 points), which asked for a region of negative height (`Outline Should Be Lit` keeps its margins to a quarter of
+the side), and the neighbours that share an edge (the Source's row and the Query pane under it) lit each other's strips until the strips were three points
+just inside the edge. *A body line that OCR will not read*: `[{"city": "Oslo"}]` and `[{"name": "Eve"}]` are read in one box and not in the next (the
+region's words are dropped for their confidence), `[{"name": "Ana"}, {"name": "Bo"}]` always; the second document is told by the file's name in the
+box's title, `places`. *A pointer that rests on a box*: the box has a border of its own that OCR reads round, so after a drop the pointer is taken to the empty
+part of the list (`Let Go Off The Page`). *A label at the edge of the window*: a label beside a pointer at x = 1100 is cut off by the window, and one over a
+row of buttons is read as them; the pointer is taken to an empty place. *`Paste JSON here` in a panel of 579 points high* is read as `JSON here` or not at
+all: the hint is read on a line of its own (`@{WS_SOURCE_HINT}`).
 
 Found by the faults that were put into the app (the tables above): each of these was a fault that **survived** the cases
 the first time round, and a case was written or made stricter for it. Fifteen of the 146 survived the first run and two

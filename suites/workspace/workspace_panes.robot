@@ -102,9 +102,10 @@ TC-WSP-283 A Query File Dropped On The Query Pane That Is In Its Own Window Goes
     Switch To Main Window
     Region Should Not Contain Text    264    60    400    40    platypus
 
-TC-WSP-284 A Query Carried Out Of The List Opens Nothing While The Query Pane Is In A Window Of Its Own
-    [Documentation]    The pane that a query would be put down on is not in the main window: where it was, the window shows the Source
-    ...    and the Results, which take nothing, so the row is not opened there and not opened in the window either.
+TC-WSP-284 A Query Carried Out Of The List Is Opened In The Window Of The Query Pane That Was Popped Out
+    [Documentation]    The pane that a query would be put down on is not in the main window: where it was, the window shows the Source and
+    ...    the Results, so the whole window beside the list is the place, which is outlined. The query goes in the box of the window that
+    ...    holds the pane, which is where a query is opened from the list too.
     [Tags]    p2
     Close Jsonquery App
     ${files}=    Evaluate    {**$STANDARD, "probe.jq": ".platypus_count"}
@@ -115,13 +116,14 @@ TC-WSP-284 A Query Carried Out Of The List Opens Nothing While The Query Pane Is
     ${index}=    Workspace Index
     # Rows: Logs, Errors, logins, Services, orders, update, probe, scratch.
     Carry Row To    6    ${WS_QUERY_X}    ${WS_QUERY_Y}
-    Region Should Not Contain Color    256    23    944    5    192    222    255    tolerance=10    msg=Something is outlined where the pane was
+    Outline Should Be Lit    256    0    1200    777
+    Carried Label Should Say    ${WS_QUERY_X}    ${WS_QUERY_Y}    Open .{0,2}probe.{0,2} ?as ?the ?query
     Mouse Up
     Sleep    0.8s
     Move Mouse To    600    400
     Workspace Files Should Not Have Changed    ${index}
     Switch To Window    ${QUERY_WINDOW}
-    Region Should Not Contain Text    @{QUERY_WINDOW_BOX}    platypus    flatten_tints=${True}
+    Wait Until Keyword Succeeds    6x    0.5s    Region Should Contain Text    @{QUERY_WINDOW_BOX}    platypus    flatten_tints=${True}
     Switch To Main Window
 
 *** Keywords ***

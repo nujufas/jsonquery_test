@@ -71,6 +71,18 @@ WITH_OTHER = dict(STANDARD, **{"other.jq": ".other"})
 # A document in the workspace: a JSON file that can be opened as the Source.
 WITH_DOCUMENT = dict(STANDARD, **{"people.json": '[{"name": "Ana"}, {"name": "Bo"}]'})
 
+# What the cases that put an item down on the window need (suites/workspace/workspace_put*.robot): two documents, and a
+# sample for the patch as well as the schema (whose sample is `{}`), each with a word that no box shows unless the sample was
+# used. The list is: 0 Logs, 1 Errors, 2 logins, 3 Services, 4 orders, 5 update, 6 people, 7 places, 8 scratch.
+FOR_PUTTING = dict(
+    STANDARD,
+    **{
+        "people.json": '[{"name": "Ana"}, {"name": "Bo"}]',
+        "places.json": '[{"name": "Eve"}]',
+        "Services/update.sample.json": '{"marker": 7}',
+    },
+)
+
 # The files of `STANDARD` as the folder lists them (sorted, samples included).
 STANDARD_FILES = sorted(STANDARD)
 

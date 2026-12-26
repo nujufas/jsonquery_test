@@ -2,10 +2,11 @@
 Documentation     A query carried out of the list of the pane and put down on the Query pane is opened, as a double click on it opens
 ...               it -- see docs/25_workspace.md. While it is carried over the pane the pane has the bright outline that a folder
 ...               has while a row would go into it, and the label beside the pointer says what letting go would do; a schema, a
-...               patch, a document and a folder are not opened that way, the Escape key puts the carried row down where
-...               it was, and a row that is taken back over the list is moved as it always was. The mouse is the real one (the
+...               patch, a document and a folder are not opened as the query (a schema and a patch go to their tool, a document to
+...               the Source row: workspace_put_window.robot), the Escape key puts the carried row down where it was, and a row that is taken back over the list is moved as it always was. The mouse is the real one (the
 ...               left button pressed on a row, the pointer taken to the place over half a second), as in workspace_move.robot.
 Resource          ../../resources/workspace.resource
+Resource          ../../resources/tools.resource
 Library           OperatingSystem
 Force Tags        workspace    carry
 Suite Setup       Start Test Display
@@ -63,24 +64,34 @@ TC-WSP-272 Each Language Is Opened In Its Own Engine, As A Double Click Opens It
     Engine Chip Should Be Selected    pointer
     Engine Chip Should Not Be Selected    jsonpath
 
-TC-WSP-273 A Schema Or A Patch Carried Onto The Query Pane Is Not Lit And Is Not Opened
-    [Documentation]    Only a query is opened as the query: over the pane a schema and a patch are carried as over any place that
-    ...    takes nothing, and let go there they stay where they are.
-    [Tags]    p1
+TC-WSP-273 A Schema Or A Patch Carried Onto The Query Pane Is Not Put In The Box, It Goes To Its Tool
+    [Documentation]    Over the Query pane a schema is carried as to its page: the whole window beside the list is outlined, the label says
+    ...    `Use “orders” as the schema` and not that it is the query, and let go it is shown in the schema box of Validate (the Tools
+    ...    window comes forward) while the query box keeps what it held. A patch goes the same way to Patch's own box. Nothing is moved.
+    ...    (With the Tools docked the same is TC-WSP-366 and 367, in workspace_put.robot.)
+    [Tags]    p1    window-only
     Type In Query Box    .keep
     ${index}=    Workspace Index
     Carry Row To    ${ROW_ORDERS}    ${WS_QUERY_X}    ${WS_QUERY_Y}
-    Query Pane Should Not Be Lit
-    ${top}=    Evaluate    ${WS_QUERY_Y} + 6
-    Region Should Not Contain Text    ${WS_QUERY_X}    ${top}    ${GHOST_WIDTH}    ${GHOST_HEIGHT}    as the query
+    Carried Label Should Say    ${WS_QUERY_X}    ${WS_QUERY_Y}    Use .{0,2}orders.{0,2} ?as ?the ?schema
+    Carried Label Should Not Say    ${WS_QUERY_X}    ${WS_QUERY_Y}    as the query
     Mouse Up
     Sleep    0.8s
+    Wait Until Window Exists    ${TOOLS_WINDOW}    timeout=8
+    Switch To Window    ${TOOLS_WINDOW}
+    Wait Until Keyword Succeeds    6x    0.5s    Region Should Contain Text    @{SECOND_BOX}    required
+    Tab Should Be Selected    validate
+    Switch To Main Window
     Move Mouse To    600    400
     Query Box Should Hold    .keep
     Carry Row To    ${ROW_UPDATE}    ${WS_QUERY_X}    ${WS_QUERY_Y}
-    Query Pane Should Not Be Lit
+    Carried Label Should Say    ${WS_QUERY_X}    ${WS_QUERY_Y}    Use .{0,2}update.{0,2} ?as ?the ?patch
     Mouse Up
     Sleep    0.8s
+    Switch To Window    ${TOOLS_WINDOW}
+    Wait Until Keyword Succeeds    6x    0.5s    Tab Should Be Selected    patch
+    Wait Until Keyword Succeeds    6x    0.5s    Region Should Contain Text    @{SECOND_BOX}    add
+    Switch To Main Window
     Move Mouse To    600    400
     Query Box Should Hold    .keep
     Workspace Files Should Not Have Changed    ${index}

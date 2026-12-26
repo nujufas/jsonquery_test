@@ -101,15 +101,16 @@ ${WS_QUERY_X}             600
 ${WS_QUERY_Y}             80
 ${WS_RUN_X}               364
 ${WS_RUN_Y}               39
-${WS_QUERY_SAVE_X}        525
+${WS_QUERY_SAVE_X}        477
 ${WS_QUERY_SAVE_Y}        39
-@{WS_QUERY_ROW}           256    22     500    24
+# ("Save…" alone, after the ⚡: OCR loses the words beside the picture, and one word in a wide strip.)
+@{WS_QUERY_ROW}           451    22     80     24
 # With the pane folded to its strip (26 wide) the main view starts at x=26.
-@{WS_QUERY_ROW_FOLDED}    26     22     500    24
+@{WS_QUERY_ROW_FOLDED}    221    22     80     24
 # The paperclip of a row that has a sample.
 ${PAPERCLIP_X}            238
 # The label that says where the query in the box came from, after "Save…" in the Query row.
-@{QUERY_ORIGIN}           519    28     300    18
+@{QUERY_ORIGIN}           471    28     300    18
 @{WS_QUERY_TEXTBOX}       264    52     928    60
 ${WS_SOURCE_PASTE_X}      490
 ${WS_SOURCE_PASTE_Y}      400

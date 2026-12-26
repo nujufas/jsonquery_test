@@ -1,8 +1,9 @@
 *** Settings ***
-Documentation     *Auto-run*, the tick beside Run: the query runs as it is typed -- see docs/29_auto_run.md. Off until it is ticked. A
+Documentation     *Auto-run*, the ⚡ beside Run: the query runs as it is typed -- see docs/29_auto_run.md. Off until it is turned on. A
 ...               query runs a third of a second after the last key; while what is typed cannot be read the results stay and the
 ...               status bar says why; and only a query that was left alone for three seconds is put in the history.
 Resource          ../../resources/history.resource
+Variables         ../../resources/themes.py
 Force Tags        auto-run
 Suite Setup       Start Test Display
 Suite Teardown    Stop Test Display
@@ -12,35 +13,35 @@ Test Teardown     Close Jsonquery App
 ${PEOPLE}           [{"name": "Ada", "age": 36}, {"name": "Linus", "age": 28}]
 ${ON}               {"auto_run": true, "history": {"keep": true}}
 ${OFF}              {"history": {"keep": true}}
-${TICK_X}           175
-${TICK_Y}           39
-@{TICK_BOX}         169    33     12     12
-@{TICK_NAME}        184    29     60     20
+# The ⚡, right after Run: its middle, and the inside of the button.
+${BOLT_X}           178
+${BOLT_Y}           39
+@{BOLT}             171    32     14     14
 @{RESULTS_TREE}     604    156    590    400
 # The status bar without the pane: the whole of it but the buttons at the right.
 @{STATUS}           36     777    990    23
 
 *** Test Cases ***
-TC-AUT-001 It Is Off Until It Is Ticked: What Is Typed Waits For Run
+TC-AUT-001 It Is Off Until It Is Turned On: What Is Typed Waits For Run
     [Tags]    p1
     Launch On People    settings=${NONE}
-    Tick Should Be Off
+    Auto-run Should Be Off
     Type In The Box    .[0].name
     Sleep    1.5s
     Status Should Not Say A Query Ran
     Press Keys    ctrl    enter
     Results Should Show    Ada
 
-TC-AUT-002 Ticked, What Is In The Box Runs At Once, And The Tick Is Kept For The Next Start
+TC-AUT-002 Turned On, What Is In The Box Runs At Once, And It Is Kept For The Next Start
     [Tags]    p1
     Launch On People
     Type In The Box    .[1].name
-    Click The Tick
+    Click The Bolt
     Results Should Show    Linus
-    Tick Should Be On
+    Auto-run Should Be On
     Setting Becomes    auto_run    ${True}
     Start Again
-    Tick Should Be On
+    Auto-run Should Be On
 
 TC-AUT-003 A Query Runs As It Is Typed, Without Ctrl+Enter
     [Tags]    p1
@@ -62,13 +63,13 @@ TC-AUT-004 While What Is Typed Cannot Be Read The Results Stay And The Reason Is
     Results Should Show    5
     Wait Until Keyword Succeeds    5x    0.4s    Region Should Not Contain Text    @{STATUS}    never
 
-TC-AUT-005 Unticked, Nothing Runs By Itself Any More
+TC-AUT-005 Turned Off, Nothing Runs By Itself Any More
     [Tags]    p1
     Launch On People    settings=${ON}
     Type In The Box    .[0].name
     Results Should Show    Ada
-    Click The Tick
-    Tick Should Be Off
+    Click The Bolt
+    Auto-run Should Be Off
     Type In The Box    .[1].name
     Sleep    1.5s
     Region Should Contain Text    @{RESULTS_TREE}    Ada
@@ -184,7 +185,7 @@ TC-AUT-016 Cancel Stops A Slow Query, Which Does Not Begin Again By Itself
     Sleep    1.5s
     Region Should Not Contain Text    50    28    180    22    Cancel
 
-TC-AUT-017 It Works In The Query Pane's Own Window, And Its Tick Is There
+TC-AUT-017 It Works In The Query Pane's Own Window, And Its Icon Is There
     [Tags]    p1    history
     ${file}=    Launch On People    settings=${ON}
     Click At    1184    38
@@ -194,44 +195,46 @@ TC-AUT-017 It Works In The Query Pane's Own Window, And Its Tick Is There
     Type Text    .[1].name    interval=0.03
     # (The main window is left alone until it is there: an event of its own would run the query as well.)
     History File Should Hold    jq:.[1].name    file:${file}    timeout=8
+    ${x}    ${y}=    Find Text In Region    0    0    250    60    Run
+    Get Ink Bounds    ${{ int($BOLT_X) - 7 }}    ${{ int($y) - 7 }}    14    14    threshold=150
     Switch To Main Window
     Wait Until Region Contains Text    604    50    590    200    Linus    timeout=8
 
-TC-AUT-018 Where The Row Has No Room For Its Name The Tick Is There Without It, And Works
+TC-AUT-018 Where The Row Is Narrow The Icon Is Still Beside Run, And Works
     [Documentation]    A window of 900 with the history at half of it.
     [Tags]    p2
     Launch On People    settings={"history": {"pane": "open", "keep": true, "width": 450}}
-    Region Should Contain Text    @{TICK_NAME}    Auto-run
     Resize Window    JsonQuery    900    800
     Sleep    0.6s
-    ${said}=    Read Region Text    160    29    280    20
-    Should Not Match Regexp    ${said}    (?i)auto.?run
-    Click The Tick
+    Auto-run Should Be Off
+    Click The Bolt
     Setting Becomes    auto_run    ${True}
 
 TC-AUT-019 It Says What It Does On Hover
     [Tags]    p2
     Launch On People
-    Move Mouse To    ${TICK_X}    ${TICK_Y}
-    Wait Until Region Matches    130    40    420    50    Auto.?run.*runs ?the ?query ?as ?you ?type    timeout=6
+    Move Mouse To    ${BOLT_X}    ${BOLT_Y}
+    Wait Until Region Matches    172    54    230    38    (?s)Auto.?run.*runs ?the ?query ?as ?you ?type.*Off.*click ?to ?turn ?on    timeout=6
+    Click The Bolt
+    Move Mouse To    ${BOLT_X}    ${BOLT_Y}
+    Wait Until Region Matches    172    54    230    38    (?s)Auto.?run.*On.*click ?to ?turn ?off    timeout=6
 
-TC-AUT-020 With The Workspace Shown The Tick Is Between Run And The Button That Saves
+TC-AUT-020 With The Workspace Shown The Icon Is Between Run And The Button That Saves
     [Tags]    p2
     Launch On People    settings={"auto_run": true, "workspace": {"pane": "open"}}
-    Region Should Contain Text    ${{ 184 + 256 }}    29    60    20    Auto-run
-    ${ink}=    Get Ink Bounds    ${{ 169 + 256 }}    33    12    12    threshold=150
+    Get Ink Bounds    ${{ 171 + 256 }}    32    14    14    threshold=150
     ${x}=    Evaluate    $WS_QUERY_SAVE_X
     Get Ink Bounds    ${{ int($x) - 9 }}    30    18    18    threshold=60
 
-TC-AUT-021 A Setting That Is Not A Tick Is Read As Off
+TC-AUT-021 A Setting That Is Neither True Nor False Is Read As Off
     [Tags]    p2
     Launch On People    settings={"auto_run": "perhaps"}
-    Tick Should Be Off
+    Auto-run Should Be Off
     Type In The Box    .[0].name
     Sleep    1.2s
     Status Should Not Say A Query Ran
 
-TC-AUT-022 A Query Given On The Command Line Runs, With The Tick And Without
+TC-AUT-022 A Query Given On The Command Line Runs, With Auto-run And Without
     [Tags]    p2
     FOR    ${settings}    IN    ${ON}    ${OFF}
         ${dir}=    Make Temp Directory
@@ -239,6 +242,19 @@ TC-AUT-022 A Query Given On The Command Line Runs, With The Tick And Without
         ${args}=    Create List    ${dir}/people.json    --query    .[1].name
         Launch Jsonquery App    settings=${settings}    args=${args}
         Results Should Show    Linus
+        Close Jsonquery App
+    END
+
+TC-AUT-023 The Icon Is Dimmed While It Is Off And Bright While It Is On, In Every Theme
+    [Documentation]    On, it has the colour of the text of a button of the theme; off, it has not.
+    [Tags]    p2    themes
+    FOR    ${theme}    IN    @{THEMES}
+        ${ink}=    Set Variable    ${THEMES}[${theme}][ink]
+        Launch On People    settings={"theme": "${theme}"}
+        Look Away
+        Region Should Not Contain Color    @{BOLT}    @{ink}    tolerance=12    msg=Off, the icon is bright in ${theme}
+        Click The Bolt
+        Wait Until Keyword Succeeds    5x    0.3s    Region Should Contain Color    @{BOLT}    @{ink}    tolerance=3
         Close Jsonquery App
     END
 
@@ -253,17 +269,19 @@ Launch On People
     Wait Until Region Matches    @{STATUS}    [Pp]arsed    timeout=8
     RETURN    ${dir}/people.json
 
-Click The Tick
-    Click At    ${TICK_X}    ${TICK_Y}
+Click The Bolt
+    Click At    ${BOLT_X}    ${BOLT_Y}
     Sleep    0.2s
     Look Away
 
-Tick Should Be On
-    Wait Until Keyword Succeeds    5x    0.3s    Get Ink Bounds    @{TICK_BOX}    threshold=150
+Auto-run Should Be On
+    [Documentation]    The ⚡ is as bright as the text of a button (180); off it is dimmed (about 95).
+    Wait Until Keyword Succeeds    5x    0.3s    Get Ink Bounds    @{BOLT}    threshold=150
 
-Tick Should Be Off
+Auto-run Should Be Off
     Look Away
-    Run Keyword And Expect Error    Nothing as bright as*    Get Ink Bounds    @{TICK_BOX}    threshold=150
+    Run Keyword And Expect Error    Nothing as bright as*    Get Ink Bounds    @{BOLT}    threshold=150
+    Get Ink Bounds    @{BOLT}    threshold=80
 
 Type In The Box
     [Documentation]    The box holds this, typed as a person types it (pasted, it would be one change).

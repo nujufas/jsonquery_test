@@ -33,6 +33,8 @@ DOCKED_TAB_X = {"json": 44, "merge": 130, "format": 221, "diff": 304, "patch": 3
 # beside the theme (the 🛠 button is gone, and the 💡 is not here but in the source row).
 THEME_TOGGLE_X = 1182
 THEME_TOGGLE_Y = TAB_ROW_Y
+# (what the theme button says on hover, under it: themes.robot's own copy of the region)
+THEME_TIP = [1070, 22 - DY, 130, 48]
 TUTORIAL_BUTTON_X = 1151
 TUTORIAL_BUTTON_Y = TAB_ROW_Y
 # (satellites.robot names its own copy of the same point)

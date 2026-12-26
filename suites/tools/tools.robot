@@ -167,15 +167,14 @@ TC-TWIN-015 The Window Opens At Its Default Size
 
 TC-TWIN-016 The Tools Window Follows The Main Window's Theme
     [Documentation]    One theme for all the windows: with the Tools window open,
-    ...    the main window's ☀ button turns it light too (and its pane
+    ...    the main window's theme button turns it light too (and its pane
     ...    backgrounds from dark to light).
     [Tags]    p2    window-only
     Open Tool    format
     ${dark}=    Get Pixel Color    600    300
     Should Be True    max(${dark}) < 80    msg=Expected the dark theme to start with: ${dark}
     Switch To Main Window
-    Click At    ${THEME_TOGGLE_X}    ${THEME_TOGGLE_Y}
-    Sleep    0.8s
+    Click Theme Button    times=3
     Switch To Window    ${TOOLS_WINDOW}
     ${light}=    Get Pixel Color    600    300
     Should Be True    min(${light}) > 180    msg=Expected the light theme in the Tools window: ${light}

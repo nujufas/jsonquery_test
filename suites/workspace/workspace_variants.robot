@@ -273,14 +273,13 @@ TC-WSP-236 A Click On The Strip's Button In A Window Too Narrow For The Pane Doe
     Region Should Not Contain Text    0    60    256    300    scratch
 
 TC-WSP-237 The Theme Button Changes The Pane Too While The App Runs
-    [Documentation]    The pane is in the theme of the window: a click on the theme button makes the picked row, the
-    ...    ground of the list and the tags light, and another click makes them dark again.
+    [Documentation]    The pane is in the theme of the window: the theme button on Light makes the picked row,
+    ...    the ground of the list and the tags light, and on Dark they are dark again.
     [Tags]    p2
     Click Row    ${ROW_SCRATCH}
     ${y}=    Row Y    ${ROW_SCRATCH}
     Row Should Be Selected    ${ROW_SCRATCH}
-    Click At    ${THEME_TOGGLE_X}    ${THEME_TOGGLE_Y}
-    Sleep    0.8s
+    Click Theme Button    times=3
     Move Mouse To    600    400
     Sleep    0.4s
     ${picked}=    Get Pixel Color    ${WS_ROW_X}    ${y}
@@ -288,8 +287,7 @@ TC-WSP-237 The Theme Button Changes The Pane Too While The App Runs
     Colors Should Match    ${picked}    ${LIGHT_PICKED}    tolerance=14    msg=A picked row is ${picked} in the light theme
     Colors Should Match    ${other}    ${LIGHT_PLAIN}    tolerance=14    msg=A row that is not picked is ${other}
     Row Should Have Tag Colour    ${ROW_LOGINS}    251    231    204
-    Click At    ${THEME_TOGGLE_X}    ${THEME_TOGGLE_Y}
-    Sleep    0.8s
+    Click Theme Button    times=3
     Move Mouse To    600    400
     Sleep    0.4s
     Row Should Be Selected    ${ROW_SCRATCH}

@@ -21,31 +21,23 @@ Expected:
   this stays true after loading a document too, as a negative check in
   TC-OPEN-001 rather than repeating a full launch here).
 - Window size is 1200×800 on first launch.
-- Theme is **Dark** (the app always starts in Dark, regardless of any previous
-  run's state — there is no persisted theme setting).
-- The toolbar's theme toggle button shows the "switch to light" icon (`☀`),
-  consistent with currently being in Dark mode.
+- Theme is **Dark** (a new user's; the one that was left is kept, TC-SET-020).
+- The toolbar's theme button has the picture of the theme that comes next (`🌓`, Dim).
 - The left panel shows the "no document" placeholder text (see TC-WIN-003).
 Automation notes: assert window title via the window manager (`xdotool
 getwindowname` / equivalent), not OCR, since it's OS chrome, not app-rendered.
 
-### TC-WIN-002 — Theme toggle switches Dark ↔ Light and updates its own icon/tooltip
+### TC-WIN-002 — The theme button changes the window and comes back to Dark
 Priority: P2
 Preconditions: app launched (Dark, per TC-WIN-001).
 Steps:
-1. Click the theme toggle button (top-right of toolbar).
-2. Observe the button and overall panel background.
-3. Click it again.
+1. Click the theme button (top-right of toolbar).
+2. Click it five times more (Soft, Light, Soft, Dim, Dark).
 Expected:
-- After step 1: panel background switches to the light palette; button icon
-  becomes `🌙`; hovering it shows tooltip "Switch to dark theme"; tree-view
-  value colors switch to their light-theme RGB variants (see
-  [05_tree_view.md](05_tree_view.md) if a document is loaded for this check).
-- After step 3: back to Dark, icon `☀`, tooltip "Switch to light theme".
-Automation notes: icon glyph is a poor OCR target (small symbol font) —
-prefer a template-image match of the button in each state, or a coarse
-background-color sample (single-pixel/region average color check) rather than
-OCR for this one.
+- After step 1: another panel background.
+- After step 2: the one it began with.
+Automation notes: the four themes, their colours, their order and what the button says are
+in [30_themes.md](30_themes.md).
 
 ### TC-WIN-003 — Empty-state placeholder text, no document loaded
 Priority: P2

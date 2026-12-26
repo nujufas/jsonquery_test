@@ -366,7 +366,7 @@ TC-SAT-013 The Main Window Works With The Tutorial Open
     ...    Region Should Contain Text    @{RESULTS_PANEL}    platypus    flatten_tints=${True}
 
 TC-SAT-014 The Tutorial Follows The Main Window's Theme
-    [Documentation]    The ☀ button turns the tutorial light too: its background
+    [Documentation]    The theme button turns the tutorial light too: its background
     ...    goes from dark to light.
     [Tags]    p2
     Open Tutorial
@@ -374,8 +374,7 @@ TC-SAT-014 The Tutorial Follows The Main Window's Theme
     ${dark}=    Get Pixel Color    700    700
     Should Be True    max(${dark}) < 80    msg=Expected the dark theme to start with: ${dark}
     Switch To Main Window
-    Click At    ${THEME_TOGGLE_X}    ${THEME_TOGGLE_Y}
-    Sleep    0.8s
+    Click Theme Button    times=3
     Switch To Window    ${TUTORIAL_WINDOW}
     ${light}=    Get Pixel Color    700    700
     Should Be True    min(${light}) > 150    msg=Expected the light theme in the tutorial: ${light}

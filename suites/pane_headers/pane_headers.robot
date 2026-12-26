@@ -134,8 +134,7 @@ TC-HDR-008 No Line Under A Header In The Light Theme
     ...    are bare background.
     [Tags]    p2
     Load People
-    Click At    ${THEME_TOGGLE_X}    ${THEME_TOGGLE_Y}
-    Sleep    0.8s
+    Click Theme Button    times=3
     Region Should Be Plain    @{UNDER_SOURCE_HEADER}
     Region Should Be Plain    @{UNDER_RESULTS_HEADER}
 

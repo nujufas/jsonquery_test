@@ -130,7 +130,7 @@ TC-DOCK-004 What Was Typed In A Page Is Still There Docked
     ...    Region Should Contain Text    @{DT_INPUT_TOP}    platypus
 
 TC-DOCK-005 The Theme And The Tutorial Are At The Right End Of The Row Of Tabs
-    [Documentation]    The 🌙 in the corner and the 📖 beside it; there is no 🛠 (the tabs are
+    [Documentation]    The theme button in the corner and the 📖 beside it; there is no 🛠 (the tabs are
     ...    the Tools) and no 🗗 in the row: the one way out is in the status bar.
     [Tags]    p1
     [Setup]    Launch Docked
@@ -572,7 +572,7 @@ TC-DOCK-030 Several Files Dropped On The Json Query Tab Go To Merge's Tab
     Region Should Contain Text    @{SOURCE_PANEL}    Paste JSON
 
 TC-DOCK-031 The Theme Button In The Row Of Tabs Changes The Theme Of The Page In Front
-    [Documentation]    The 🌙 at the right end of the row turns the page of a tool light, as the
+    [Documentation]    The button at the right end of the row turns the page of a tool light, as the
     ...    one in the toolbar does the window: the right pane's background goes from dark to
     ...    light.
     [Tags]    p2
@@ -580,8 +580,7 @@ TC-DOCK-031 The Theme Button In The Row Of Tabs Changes The Theme Of The Page In
     Show Docked Tab    format
     ${dark}=    Get Pixel Color    900    300
     Should Be True    max(${dark}) < 80    msg=Expected the dark theme to start with: ${dark}
-    Click At    ${THEME_TOGGLE_X}    ${DT_TAB_Y}
-    Sleep    0.8s
+    Click Theme Button    times=3    y=${DT_TAB_Y}
     ${light}=    Get Pixel Color    900    300
     Should Be True    min(${light}) > 180    msg=Expected the light theme: ${light}
 

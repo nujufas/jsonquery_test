@@ -439,13 +439,13 @@ TC-SET-020 The Theme Is Kept For The Next Start
     [Tags]    p1
     ${dark}=    Get Pixel Color    300    110
     Click At    ${THEME_TOGGLE_X}    ${THEME_TOGGLE_Y}
-    Setting Should Be    theme    light
+    Setting Should Be    theme    dim
     Start Again As The Same User
     ${started}=    Get Pixel Color    300    110
     Colors Should Not Match    ${dark}    ${started}
-    ...    msg=The app did not start in the light theme it was left in
-    # And back to dark: nothing left to keep.
-    Click At    ${THEME_TOGGLE_X}    ${THEME_TOGGLE_Y}
+    ...    msg=The app did not start in the theme it was left in
+    # And on to light and back to dark: nothing left to keep.
+    Click Theme Button    times=5
     Setting Should Be    theme    None
     ${again}=    Get Pixel Color    300    110
     Colors Should Match    ${dark}    ${again}
@@ -457,7 +457,7 @@ TC-SET-021 The Theme Is Kept Though The App Ends At Once
     Click At    ${THEME_TOGGLE_X}    ${THEME_TOGGLE_Y}
     ${ended}=    Quit Jsonquery App
     Should Be True    ${ended}
-    Settings Value Should Be    theme    light
+    Settings Value Should Be    theme    dim
 
 TC-SET-022 Autocomplete On Is Kept For The Next Start
     [Documentation]    The 💡 button is off the first time; on, it is on the next time.

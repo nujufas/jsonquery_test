@@ -153,6 +153,16 @@ ${AUTOCOMPLETE_ICON_PROBE_Y}   10
 ${HTTP_FIXTURES_DIR}      ${CURDIR}/fixtures/http
 
 *** Keywords ***
+Click Theme Button
+    [Documentation]    The button at the top right, which goes to the next theme: from Dark three clicks are Light (Dark, Dim,
+    ...    Soft, Light), and three more are Dark again.
+    [Arguments]    ${times}=1    ${y}=${THEME_TOGGLE_Y}
+    FOR    ${_}    IN RANGE    ${times}
+        Click At    ${THEME_TOGGLE_X}    ${y}
+        Sleep    0.25s
+    END
+    Sleep    0.5s
+
 Window Names Should Include
     [Documentation]    The window manager's names for the app's windows include this one, in its
     ...    capitals: `Window Exists` and the other keywords that find a window by its title match

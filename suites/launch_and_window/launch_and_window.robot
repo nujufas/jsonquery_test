@@ -41,23 +41,20 @@ TC-WIN-003 Empty State Placeholder Text
     [Tags]    p2
     Region Should Contain Text    @{SOURCE_PANEL}    Paste JSON here
 
-TC-WIN-002 Theme Toggle Switches Dark And Light
-    [Documentation]    Clicking the theme toggle changes the panel background;
-    ...    clicking it again reverts. Verified by relative pixel-color change
-    ...    rather than exact RGB match (see 00_test_strategy.md on avoiding
-    ...    brittle exact-color assertions).
+TC-WIN-002 The Theme Button Changes The Window And Comes Back To Dark
+    [Documentation]    Clicking the theme button changes the panel background;
+    ...    after going through the themes and back it is what it was. Verified by
+    ...    relative pixel-color change; the colours themselves are docs/30_themes.md's.
     [Tags]    p2
     ${before}=    Get Pixel Color    300    110
-    Click At    ${THEME_TOGGLE_X}    ${THEME_TOGGLE_Y}
-    Sleep    0.3s
+    Click Theme Button
     ${after}=    Get Pixel Color    300    110
     Colors Should Not Match    ${before}    ${after}
-    ...    msg=Background color did not change after toggling theme
-    Click At    ${THEME_TOGGLE_X}    ${THEME_TOGGLE_Y}
-    Sleep    0.3s
+    ...    msg=Background color did not change after a click on the theme button
+    Click Theme Button    times=5
     ${reverted}=    Get Pixel Color    300    110
     Colors Should Match    ${before}    ${reverted}
-    ...    msg=Background color did not revert after toggling theme back
+    ...    msg=Background color did not revert after going through the themes and back
 
 TC-WIN-005 No Native Menu Bar Or About/Help Entry Point Exists
     [Documentation]    This app has no menu bar -- the toolbar is the very

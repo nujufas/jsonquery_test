@@ -1179,8 +1179,12 @@ class AppLibrary:
 
     @keyword("Double Click At")
     def double_click_at(self, x, y):
+        """Two clicks a tenth of a second apart, as a person makes them. (Sent at one instant, the window manager of
+        the test display now and then passes only the first of them on: 7 of 384.)"""
         ax, ay = self._to_absolute(int(x), int(y))
-        pyautogui.doubleClick(ax, ay)
+        pyautogui.click(ax, ay)
+        time.sleep(0.1)
+        pyautogui.click(ax, ay)
 
     @keyword("Right Click At")
     def right_click_at(self, x, y):

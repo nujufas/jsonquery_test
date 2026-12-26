@@ -267,8 +267,10 @@ Paste Into Box
     Sleep    0.3s
 
 Press Main Button
-    [Documentation]    The page's Merge / Format / Compare / Apply / Validate button.
+    [Documentation]    The page's Merge / Format / Compare / Apply / Validate button. The pointer is taken off it, to the
+    ...    empty end of the row of tabs: what the button says on hover would cover what is read next.
     Click At    ${RUN_X}    ${COMMAND_Y}
+    Move Mouse To    700    ${TAB_Y}
     Sleep    0.5s
 
 Result Should Read

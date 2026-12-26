@@ -19,7 +19,7 @@ The **history** is what the user has run and opened: queries, files and web addr
   its page was set. Opened (a double click, Open, or let go anywhere on the main view) its page is put back as it was, in place of
   what is on it, and **is not run**; Run runs it. A file is read again; one that is gone leaves its box empty, with the reason
   over it. It has no Copy and no Save. Not remembered: a run that failed, a difference that is moved in Diff, what an assistant
-  works out without the window.
+  works out without the window. [Auto-run](29_auto_run.md) has cases of its own.
 - **A click** picks a row, which is then in full at the foot with Open, Run and Save…; **a double click** opens it — a query goes
   in the box, in its language, and **is not run**; **a right click** has the menu; a row is **carried** to where it belongs as an
   item of the workspace is ([25_workspace.md](25_workspace.md)).

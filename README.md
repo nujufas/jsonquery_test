@@ -6,7 +6,7 @@ browsing and querying large JSON files with jq, JSON Pointer, JSONPath and JMESP
 The suite starts the real application, clicks and types into it the way a person would, and reads the
 screen back with OCR, pixel checks and the clipboard. It is written with
 [Robot Framework](https://robotframework.org) and runs on a virtual X display of its own, so it never
-touches your desktop. Status (November 2026): **1380 test cases in 32 suites**, run with the app's Tools in a window of their own and again with them docked in the main window.
+touches your desktop. Status (November 2026): **1412 test cases in 32 suites**, run with the app's Tools in a window of their own and again with them docked in the main window.
 
 Beside the GUI suite is [performance/](performance/README.md), which does not use a display: it measures how fast the
 app's functions are, and how much memory they take, on files of up to a gigabyte at any revision of the app, and keeps the
@@ -236,9 +236,9 @@ One directory per area of the app under `suites/`, each specified by a document 
 | `query_highlight` | colour-coding of the query box | [04](docs/04_query_bar_and_engines.md) |
 | `query_box_layout` | a long query scrolls inside the box, a dragged height sticks | [04](docs/04_query_bar_and_engines.md) |
 | `autocomplete` | the query box's suggestion popup (off by default, toggled with 💡), including the stream functions and the `@` format names | the suite file, [17](docs/17_jq_functions.md) |
-| `tree_view` | row rendering and colours, expand/collapse, scrolling | [05](docs/05_tree_view.md) |
+| `tree_view` | row rendering and colours, expand/collapse, Expand All and its limit, scrolling | [05](docs/05_tree_view.md) |
 | `text_view` | Tree/Text toggles, editable paste and Apply, read-only text | [06](docs/06_text_view.md) |
-| `context_menus` | row menus of the Source and Results panes, Copy JSON Path, Search... | [07](docs/07_context_menus.md) |
+| `context_menus` | row menus of the Source and Results panes, Copy JSON Path, Search..., Expand All | [07](docs/07_context_menus.md) |
 | `text_menus` | the right-click menu of a text: Cut, Copy, Paste and Select All in the query box, the source field, the paste box and the Find field, Copy and Select All in the Text views, a message, a hit of Find All; the Tools' boxes, results and lists are in `tools/tools_menus.robot`, the About window's in `satellites` | [24](docs/24_text_menus.md) |
 | `search` | the Find dialog, Find All, regex mode, Find in Source | [08](docs/08_search_and_find_in_source.md) |
 | `saving` | the Save... buttons and menu items through the file dialog: default names, file types, the file written, errors, Ctrl+S | [09](docs/09_saving.md) |

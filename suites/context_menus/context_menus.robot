@@ -18,6 +18,8 @@ ${FIXTURES}    ${CURDIR}/../../resources/fixtures
 # capture picks up tree rows behind/around it too, garbling the OCR read
 # (confirmed during implementation). Keep this tight to just the popup.
 @{CONTEXT_MENU_AREA}    95    195    250    100
+# With its last item, Expand All, which is under Search...
+@{WHOLE_CONTEXT_MENU}    95    195    250    125
 
 *** Keywords ***
 Load People Fixture
@@ -44,14 +46,15 @@ Clipboard Should Contain
 *** Test Cases ***
 TC-CTX-001 Menu Contents And Order On A Source Row
     [Documentation]    Save..., Copy to Clipboard, Copy JSON Path, separator,
-    ...    Search... -- no Find in Source (that item is Results-tree only).
+    ...    Search..., Expand All -- no Find in Source (that item is Results-tree only).
     [Tags]    p1
     Open Row Context Menu    100    185
     Region Should Contain Text    @{CONTEXT_MENU_AREA}    Save
     Region Should Contain Text    @{CONTEXT_MENU_AREA}    Copy to Clipboard
     Region Should Contain Text    @{CONTEXT_MENU_AREA}    Copy JSON Path
     Region Should Contain Text    @{CONTEXT_MENU_AREA}    Search
-    Region Should Not Contain Text    @{CONTEXT_MENU_AREA}    Find in Source
+    Region Should Contain Text    @{WHOLE_CONTEXT_MENU}    Expand All
+    Region Should Not Contain Text    @{WHOLE_CONTEXT_MENU}    Find in Source
 
 TC-CTX-002 Menu Contents And Order On A Results Row
     [Documentation]    Unlike a Source row, a Results row's menu includes
@@ -66,6 +69,8 @@ TC-CTX-002 Menu Contents And Order On A Results Row
     Region Should Contain Text    @{menu}    Copy JSON Path
     Region Should Contain Text    @{menu}    Find in Source
     Region Should Contain Text    @{menu}    Search
+    # Expand All, the last item, is just under that region.
+    Region Should Contain Text    655    195    280    145    Expand All
 
 TC-CTX-006 Search... Scopes To Whichever Tree It Was Opened From
     [Documentation]    Cross-ref 08_search_and_find_in_source.md -- the

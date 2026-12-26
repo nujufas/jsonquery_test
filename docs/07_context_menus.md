@@ -12,14 +12,14 @@ shown, on a line of a list, on a message) is a different menu, in [24_text_menus
 ### TC-CTX-001 — Menu contents and order, Source tree row
 Priority: P1
 Steps: right-click any row in the Source tree.
-Expected menu, top to bottom: `Save…`, `Copy JSON Path`, then a separator,
-then `Search…`. **No** `Find in Source` item (that's Results-only).
+Expected menu, top to bottom: `Save…`, `Copy to Clipboard`, `Copy JSON Path`, then a separator,
+then `Search…` and `Expand All` (on a row with something in it: [05_tree_view.md](05_tree_view.md#expand-all)). **No** `Find in Source` item (that's Results-only).
 
 ### TC-CTX-002 — Menu contents and order, Results tree row
 Priority: P1
 Steps: right-click any row in the Results tree.
-Expected menu, top to bottom: `Save…`, `Copy JSON Path`, `Find in Source`,
-then a separator, then `Search…`.
+Expected menu, top to bottom: `Save…`, `Copy to Clipboard`, `Copy JSON Path`, `Find in Source`,
+then a separator, then `Search…` and `Expand All`.
 
 ### TC-CTX-003 — "Copy JSON Path" copies the jq-style path to the clipboard
 Priority: P1

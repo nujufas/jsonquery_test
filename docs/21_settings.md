@@ -2,10 +2,10 @@
 
 The app keeps one small file of settings, `settings.json` in the folder `.jsonquery` of the
 person's home (`%USERPROFILE%\.jsonquery` on Windows), and a window to change part of it: the ⚙ at the
-right end of the status bar (left of the ⓘ and the 🌐, the website's button, at x = 1123 in a 1200-wide window) opens "JsonQuery — Settings", a small window (430 × 190) with the one limit on
+right end of the status bar (left of the ⓘ and the 🌐, the website's button, at x = 1123 in a 1200-wide window) opens "JsonQuery — Settings", a small window (430 × 230) with the one limit on
 the size of files that is shown, from what size a file is kept on disk, an **Advanced** header inside the
 window which, clicked, shows the other eight (the window grows to 372 high for them and goes back when it is
-shut), Reset for a limit, Restore defaults for all nine, and at the foot the file they are kept in. The
+shut), the **History** part under it (a tick and *Clear history…*: [28_history.md](28_history.md)), Reset for a limit, Restore defaults for all nine, and at the foot the file they are kept in. The
 window explains nothing in writing: what a limit is for, and what it is by default, is a tooltip over its
 name. Beside the limits, the app remembers how it was left: the theme, whether
 autocomplete (💡) is on, the size of the window and whether it was maximized, and the size of the

@@ -56,10 +56,10 @@ CLEAR_BUTTON_X = 1001
 STATUS_AREA = [790, 0, 380, 20]
 
 # The status bar has the 🗗 as well, at x 1050-1069, left of the MCP button (1078-1104), the ⚙, the
-# 🌐 and the ⓘ: with an icon in the region OCR misreads the text beside it (as it did with the ⚙ and
+# 🌐 and the ⓘ, and the clock of the history pane left of it, at 1018-1041: with an icon in the region OCR misreads the text beside it (as it did with the ⚙ and
 # the ⓘ, see keywords.resource); the region begins after the button of the workspace pane at the
 # left end, for the same reason.
-STATUS_BAR = [36, 705, 1004, 95]
+STATUS_BAR = [36, 705, 975, 95]
 
 # The "..." button that opens the file dialog is in the source row too: 90 px to the right.
 BROWSE_X = 920
@@ -103,3 +103,8 @@ WS_LIST = [0, 93, 256, 654 - DY]
 # the suites' coordinates (which the library moves down by DY) it is DY higher.
 WS_LIST_FOOT_Y = 738 - DY
 WS_BELOW_LIST_Y = 760 - DY
+
+# The clock of the history pane (resources/history.resource) is left of the 🗗. The list of the pane ends where the row
+# picked under it begins, at the foot, which does not move.
+HS_CLOCK_X = 1030
+HS_LIST = [948, 86, 250, 630 - DY]

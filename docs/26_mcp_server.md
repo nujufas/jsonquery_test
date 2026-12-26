@@ -9,10 +9,10 @@ Every build of the app but those with **_nomcp** in their name (made with `--no-
 download only) has a [Model Context Protocol](https://modelcontextprotocol.io) server that an AI assistant can use:
 
 - a **button** at the right of the status bar, a plug with "AI", just left of the ⚙ whether the Tools are docked or
-  not (the 🗗 of the docked Tools and the ⚠ of a Wayland desktop come left of it), so that the ⓘ, 🌐 and ⚙ are where
+  not (the 🗗 of the docked Tools, the ⚠ of a Wayland desktop and the clock of the history come left of it), so that the ⓘ, 🌐 and ⚙ are where
   they are in the build without MCP; **green while an assistant works with the app** (a call runs, or the last one
-  ended less than a minute ago) and grey otherwise, the server on or not, with a spinner at its left while a call is
-  answered;
+  ended less than a minute ago) and grey otherwise, the server on or not, with a spinner left of all the buttons (of the
+  clock of the [history](28_history.md) too) while a call is answered;
 - one click opens a **panel** above it that keeps one size and the same rows whatever happens (Start and Stop are in
   the same place): Start/Stop, the address (`http://127.0.0.1:<port>/mcp`, the port editable while stopped, 7457 at
   first), **Allow** (Read, the default; Edit) and **Always allow** (greyed out with Read), **Answers** (the most an
@@ -175,7 +175,7 @@ says so).
 | TC-MCP-025 | New Token: The Old One Is Refused, The New One Taken, And The Server Goes On | P1 |
 | TC-MCP-026 | The Token Is Kept Between Starts Of The App | P2 |
 | TC-MCP-027 | A Request Without The Token, From A Web Page Or For Another Host Is Refused | P1 |
-| TC-MCP-028 | A Spinner Turns Beside The Plug While An Assistant's Call Runs | P2 |
+| TC-MCP-028 | A Spinner Turns Left Of The Buttons While An Assistant's Call Runs, And Moves None Of Them | P2 |
 | TC-MCP-029 | Closing The App Stops The Server | P2 |
 | TC-MCP-030 | An mcp.json That Cannot Be Used Is Said In The Panel, And The Defaults Stand In | P2 |
 | TC-MCP-031 | With The Tools Docked The Button Stays Beside The Settings Button, The Undock Button Left Of It | P2 |

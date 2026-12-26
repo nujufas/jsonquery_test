@@ -66,7 +66,7 @@ TC-WSP-074 Enter In The Name Box Saves The Query Under That Name
     Workspace File Should Be    mine.jq    ${QUERY}
     List Should Show    mine
     Notice Should Say    Saved
-    Wait Until Region Matches    @{WS_QUERY_ROW}    mine\\.j[aqg]    timeout=5
+    Wait Until Region Matches    @{QUERY_ORIGIN}    mine.?j[aqg]    timeout=5
     Details Should Show    mine.jq
 
 TC-WSP-075 What Is Kept Of The Query Is An Id And A SHA-256 Of What It Holds

@@ -16,7 +16,7 @@ keyboard_shortcuts,saving}/`. Run any of them, or all of them, via
 baseline; the third pass added 17 more query-correctness cases to
 `query_engines`, below.)
 
-**Status as of 2026-12-26 (evening): 32 suites, 1412 test cases** (32 more for Expand All in the menu of a tree's row, TC-TREE-007 to 038: [05_tree_view.md](05_tree_view.md#expand-all))<br>**Status as of 2026-12-26: 32 suites, 1380 test cases** (the 64 cases of items put down on the window, TC-WSP-348 to 411, are at the end of the list below; the status text that follows is of 2026-11-14)<br>**Status as of 2026-11-14 (night): 32 suites, 1316 test cases** — the tutorial has two tabs of help after Tools: **AI assistants** (in the builds with the MCP server: what MCP is and the server's 27 tools, starting it, adding it to Claude Code, Claude Desktop, VS Code, QuickAI and other assistants, with pictures of them at work, what to ask) and **General**, last (the command line, the keys, big files, the Workspace, where to read more); a command in a lesson has a Copy button ([19_tutorial_pages.md](19_tutorial_pages.md), "The help tabs"). `suites/tutorial_pages/tutorial_help.robot` is new: TC-TUT-075 to 094. The cases do what the help says — a command copied with its Copy button is run as the app's command line (`Shell Words`), a link is followed to the stand-in for the browser, F1 is pressed — and check what it says of the server against the server: its tools, its address, the tokens it takes before a question (`Mcp Characters Before A Question`). A picture is a bright block with its caption under it (`Find Bright Blocks`, `Picture Caption Should Be Read`); the tools' names, on chips, are read with the chips' grey made black and compared closely (`Words Not Read`). `State When Loaded` and the keywords like it are in `mcp.resource` now, for this suite and the command line's; `run.sh` builds the app without the server for a run that takes `suites/tutorial_pages/` in. The runs, on the debug build: the new suite 13 of 20 the first time (OCR's "QuickAl" and "Generel", the tools' names on their chips, a caption beside a picture; and a pipe split inside a quoted query), then 20 of 20; with the app at 0.6.0, the tutorial's three suites 81 of 81, the satellites and the command line 60 of 60 (the command line's with the keywords it takes from `mcp.resource` now), the MCP panel 38 of 38, and the new suite with the Tools docked (the main view's pass) 16 of 16. **34 faults put into the app one at a time, all killed.** **The cases found two faults of the app**: the About button in General's *Read more* was `ⓘ`, which no font of the window has, drawn as an empty box (seen in the first pictures of the tab; it is `ℹ` now, and a test of the app checks every character of the tutorial against the fonts it is drawn in), and the build without the server linked to the MCP server's page (TC-TUT-093).
+**Status as of 2026-12-26 (late night): 33 suites, 1608 test cases** (84 more for the history: the tools that ran, how much it may take and its strip, TC-HIS-170 to 277)<br>**Status as of 2026-12-26 (night): 33 suites, 1524 test cases** (112 for the history pane, TC-HIS-001 to 168: [28_history.md](28_history.md); the cases that read the right end of the status bar allow for its clock)<br>**Status as of 2026-12-26 (evening): 32 suites, 1412 test cases** (32 more for Expand All in the menu of a tree's row, TC-TREE-007 to 038: [05_tree_view.md](05_tree_view.md#expand-all))<br>**Status as of 2026-12-26: 32 suites, 1380 test cases** (the 64 cases of items put down on the window, TC-WSP-348 to 411, are at the end of the list below; the status text that follows is of 2026-11-14)<br>**Status as of 2026-11-14 (night): 32 suites, 1316 test cases** — the tutorial has two tabs of help after Tools: **AI assistants** (in the builds with the MCP server: what MCP is and the server's 27 tools, starting it, adding it to Claude Code, Claude Desktop, VS Code, QuickAI and other assistants, with pictures of them at work, what to ask) and **General**, last (the command line, the keys, big files, the Workspace, where to read more); a command in a lesson has a Copy button ([19_tutorial_pages.md](19_tutorial_pages.md), "The help tabs"). `suites/tutorial_pages/tutorial_help.robot` is new: TC-TUT-075 to 094. The cases do what the help says — a command copied with its Copy button is run as the app's command line (`Shell Words`), a link is followed to the stand-in for the browser, F1 is pressed — and check what it says of the server against the server: its tools, its address, the tokens it takes before a question (`Mcp Characters Before A Question`). A picture is a bright block with its caption under it (`Find Bright Blocks`, `Picture Caption Should Be Read`); the tools' names, on chips, are read with the chips' grey made black and compared closely (`Words Not Read`). `State When Loaded` and the keywords like it are in `mcp.resource` now, for this suite and the command line's; `run.sh` builds the app without the server for a run that takes `suites/tutorial_pages/` in. The runs, on the debug build: the new suite 13 of 20 the first time (OCR's "QuickAl" and "Generel", the tools' names on their chips, a caption beside a picture; and a pipe split inside a quoted query), then 20 of 20; with the app at 0.6.0, the tutorial's three suites 81 of 81, the satellites and the command line 60 of 60 (the command line's with the keywords it takes from `mcp.resource` now), the MCP panel 38 of 38, and the new suite with the Tools docked (the main view's pass) 16 of 16. **34 faults put into the app one at a time, all killed.** **The cases found two faults of the app**: the About button in General's *Read more* was `ⓘ`, which no font of the window has, drawn as an empty box (seen in the first pictures of the tab; it is `ℹ` now, and a test of the app checks every character of the tutorial against the fonts it is drawn in), and the build without the server linked to the MCP server's page (TC-TUT-093).
 
 **Status as of 2026-11-14 (evening): 32 suites, 1296 test cases** — the app takes a command line: a document to open (a file, by a relative or a full path or a `file://` address; a web address; what is piped in, `-`), a query run on it once it has loaded (`--query` with or without `--lang`, `--pointer`, a file of a query beside it), several documents for Merge's list, and a tool's page filled with files and run (`--diff`, `--merge`, `--patch`, `--validate`, `--format`, `--create-schema`); `--help`, `--version` and a command line that cannot be done print and open no window ([27_command_line.md](27_command_line.md)). `suites/command_line/` is new: TC-CLI-001 to 025. `Launch Jsonquery App` takes `args`, `cwd` (with `$PWD`, as a shell has it) and `stdin_text`; `Run Jsonquery Command Line` runs what should only print, where a window would keep it running and fail the case. The runs, on the debug build: the suite 16 of 25 the first time (five cases did not find their new keyword, which lacked its decorator; two read `in_front`, which names a tool only when the Tools are docked; one copied an empty Source field, which copies nothing; and TC-CLI-007 found the fault below), then 25 of 25. **20 faults put into the app one at a time, all killed**: `--version` opening the window, the build without the server not saying so, the help without `--pointer`, an option that is not one taken for a file, the exit status 1, no check for a terminal behind `-`, a relative path not made whole, the query not run after the load, `--lang` not picking the language, `--pointer` not picking Pointer, a file of a query not read, nothing read from the pipe, a large pipe never kept on disk, a web address taken for a file, a `file://` address not decoded, several documents merged at once, Diff not run, Validate's boxes swapped, Merge not run, a tool's page not shown. **The cases found a fault of the app**: a relative path was made whole from the folder as the system names it, its links resolved (`/run/media/…`), where the shell that started the app names it through the link; the app takes `$PWD` now when it is the same folder (with a test of the app).
 
@@ -1738,7 +1738,7 @@ engine edge) are covered by `cargo test`.
 | TC-MCP-025 | New Token: The Old One Is Refused, The New One Taken, And The Server Goes On | P1 | **Passing** | `suites/mcp/` |
 | TC-MCP-026 | The Token Is Kept Between Starts Of The App | P2 | **Passing** | `suites/mcp/` |
 | TC-MCP-027 | A Request Without The Token, From A Web Page Or For Another Host Is Refused | P1 | **Passing** | `suites/mcp/` |
-| TC-MCP-028 | A Spinner Turns Beside The Plug While An Assistant's Call Runs | P2 | **Passing** | `suites/mcp/` |
+| TC-MCP-028 | A Spinner Turns Left Of The Buttons While An Assistant's Call Runs, And Moves None Of Them | P2 | **Passing** | `suites/mcp/` |
 | TC-MCP-029 | Closing The App Stops The Server | P2 | **Passing** | `suites/mcp/` |
 | TC-MCP-030 | An mcp.json That Cannot Be Used Is Said In The Panel, And The Defaults Stand In | P2 | **Passing** | `suites/mcp/` |
 | TC-MCP-031 | With The Tools Docked The Button Stays Beside The Settings Button, The Undock Button Left Of It | P2 | **Passing** | `suites/mcp/` |
@@ -1789,6 +1789,207 @@ engine edge) are covered by `cargo test`.
 | TC-CLI-023 | --merge Merges The Files | P1 | **Passing** | `suites/command_line/` |
 | TC-CLI-024 | A Tool Given Fewer Files Than Boxes Fills What It Can, And Waits | P2 | **Passing** | `suites/command_line/` |
 | TC-CLI-025 | With The Tools Docked, A Tool's Tab Comes To The Front | P2 | **Passing** | `suites/command_line/` |
+
+## History — [28_history.md](28_history.md)
+
+| ID | Title | Priority | Status | Suite |
+|---|---|---|---|---|
+| TC-HIS-001 | The Pane Is Not There Until The Clock Is Clicked, And A Second Click Puts It Away | P1 | **Passing** | `suites/history/` |
+| TC-HIS-002 | The Clock Says What It Is For And What A Click Does | P2 | **Passing** | `suites/history/` |
+| TC-HIS-003 | An Empty History Says What Will Be In It, And How Long It Is Kept | P1 | **Passing** | `suites/history/` |
+| TC-HIS-004 | The Arrow In The Header Folds The Pane To A Strip, The Menu Hides It, And It Comes Back As It Was | P1 | **Passing** | `suites/history/` |
+| TC-HIS-005 | The Pane Is There Again The Next Time The App Is Started, And Not There If It Was Hidden | P1 | **Passing** | `suites/history/` |
+| TC-HIS-006 | Each Sort Of Row Has Its Text And Its Tag | P1 | **Passing** | `suites/history/` |
+| TC-HIS-007 | The Second Line Says What A Query Ran On, Where A File Is And How Long Ago It Was | P1 | **Passing** | `suites/history/` |
+| TC-HIS-008 | The Time Is Told In Minutes, Hours And Days | P2 | **Passing** | `suites/history/` |
+| TC-HIS-009 | A File That Is Not There Any More Says So | P1 | **Passing** | `suites/history/` |
+| TC-HIS-010 | The Rows Are In The Order Of When, The Newest First, Whatever The Order In The File | P2 | **Passing** | `suites/history/` |
+| TC-HIS-011 | The Chips Leave The Queries, Or The Files And Addresses, Or All | P1 | **Passing** | `suites/history/` |
+| TC-HIS-012 | The Filter Leaves What Has Its Text, Small Or Capital Letters, As It Is Typed | P1 | **Passing** | `suites/history/` |
+| TC-HIS-013 | The Filter Looks In The Folder Of A File, In A Whole Query And In What It Ran On | P2 | **Passing** | `suites/history/` |
+| TC-HIS-014 | The Filter And A Chip Work Together, And Nothing Left Is Said | P2 | **Passing** | `suites/history/` |
+| TC-HIS-015 | A Click Picks A Row And Shows It In Full, And Another Row Takes Its Place | P1 | **Passing** | `suites/history/` |
+| TC-HIS-016 | A Picked File Or Address Has Its Whole Path At The Foot And One Button | P2 | **Passing** | `suites/history/` |
+| TC-HIS-017 | A Query Of Many Lines Is One Line In The List And As It Was Written At The Foot | P2 | **Passing** | `suites/history/` |
+| TC-HIS-018 | A Very Long Query Scrolls At The Foot And Leaves The List And The Buttons Their Room | P2 | **Passing** | `suites/history/` |
+| TC-HIS-019 | A Long History Scrolls: The Oldest Row Is Reached With The Wheel And The Foot Stays | P1 | **Passing** | `suites/history/` |
+| TC-HIS-020 | The Pane Is Made Wider By Its Left Edge, Which Is Kept, And Is Never Narrower Than Its Header | P1 | **Passing** | `suites/history/` |
+| TC-HIS-021 | The Pane Is Readable In The Light Theme | P2 | **Passing** | `suites/history/` |
+| TC-HIS-022 | Names And Queries In Other Scripts, And A Query Of Braces And Quotes, Are Shown And Do No Harm | P2 | **Passing** | `suites/history/` |
+| TC-HIS-030 | A Query That Runs Is On Top, With Its Language And What It Ran On | P1 | **Passing** | `suites/history/` |
+| TC-HIS-031 | The Same Query Again Is One Row, Which Goes To The Top | P1 | **Passing** | `suites/history/` |
+| TC-HIS-032 | The Same Text In Two Languages Is Two Rows | P2 | **Passing** | `suites/history/` |
+| TC-HIS-033 | A Query That Cannot Be Read Is Not Remembered | P1 | **Passing** | `suites/history/` |
+| TC-HIS-034 | A Query That Fails On Its Items Ran, And Is Remembered | P1 | **Passing** | `suites/history/` |
+| TC-HIS-035 | A Query With No Result Is Remembered | P2 | **Passing** | `suites/history/` |
+| TC-HIS-036 | Nothing But Spaces In The Box, Or No Document, Leaves Nothing | P2 | **Passing** | `suites/history/` |
+| TC-HIS-037 | A Query Is Remembered With Its Lines And Spaces As It Was Written | P2 | **Passing** | `suites/history/` |
+| TC-HIS-038 | A File Named On The Command Line By A Short Path Is Remembered By Its Whole Path | P1 | **Passing** | `suites/history/` |
+| TC-HIS-039 | A File Opened By Its Path In The Source Field Is Remembered Once However Often It Is Opened | P1 | **Passing** | `suites/history/` |
+| TC-HIS-040 | A File That Is Not JSON, Or Not There, Is Not Remembered | P1 | **Passing** | `suites/history/` |
+| TC-HIS-041 | A Web Address That Loads Is Remembered, And One That Does Not Is Not | P1 | **Passing** | `suites/history/` |
+| TC-HIS-042 | Pasted JSON Is Not Remembered, And A Query On It Says Nothing Of What It Ran On | P1 | **Passing** | `suites/history/` |
+| TC-HIS-043 | What Is Piped Into The App Is Not Remembered | P2 | **Passing** | `suites/history/` |
+| TC-HIS-044 | A Query That Another Takes The Place Of Is Remembered Too | P2 | **Passing** | `suites/history/` |
+| TC-HIS-049 | A Query That Is Cancelled Is Remembered, To Be Run Again Or Mended | P2 | **Passing** | `suites/history/` |
+| TC-HIS-045 | No More Than 5,000 Queries And 5,000 Files Are Remembered, The Newest Of Each | P1 | **Passing** | `suites/history/` |
+| TC-HIS-046 | A Long Query Is In The List And In The File As Any Other | P2 | **Passing** | `suites/history/` |
+| TC-HIS-047 | What An Assistant Asks For Itself Is Not Remembered, And What It Puts In The Window And Runs Is | P1 | **Passing** | `suites/history/` |
+| TC-HIS-048 | What A Tool Opens In Its Own Box Is Not The Source, And Is Not Remembered | P2 | **Passing** | `suites/history/` |
+| TC-HIS-060 | A Double Click Puts A Query In The Box And Does Not Run It | P1 | **Passing** | `suites/history/` |
+| TC-HIS-061 | One Click Only Picks A Query: The Box Is Left As It Is | P1 | **Passing** | `suites/history/` |
+| TC-HIS-062 | Run At The Foot Puts The Query In The Box And Runs It, Which Puts It On Top | P1 | **Passing** | `suites/history/` |
+| TC-HIS-063 | Open At The Foot Puts The Query In The Box And Leaves The Results | P2 | **Passing** | `suites/history/` |
+| TC-HIS-064 | Open And Run Of The Menu Do As The Buttons Do | P1 | **Passing** | `suites/history/` |
+| TC-HIS-065 | Run Is Dim While There Is No Document, And Says Why | P1 | **Passing** | `suites/history/` |
+| TC-HIS-066 | A Query Is Put Back With Its Language, Whatever Language Is Picked | P1 | **Passing** | `suites/history/` |
+| TC-HIS-067 | A Double Click On A File Opens It As The Source, And It Is The Newest | P1 | **Passing** | `suites/history/` |
+| TC-HIS-068 | Open As Source Of The Menu And The Button Do The Same | P2 | **Passing** | `suites/history/` |
+| TC-HIS-069 | A File That Is Gone Is Asked For All The Same: The Status Bar Says Why Not, And The Source Is Kept | P1 | **Passing** | `suites/history/` |
+| TC-HIS-070 | A File That Is Back Again Is Opened, And Its Row Says Its Folder Again | P2 | **Passing** | `suites/history/` |
+| TC-HIS-071 | A Web Address Is Asked For Only When It Is Opened, By A Double Click, The Button Or The Menu | P1 | **Passing** | `suites/history/` |
+| TC-HIS-072 | The Menu Copies A Query, A Path And An Address In Full | P1 | **Passing** | `suites/history/` |
+| TC-HIS-073 | Remove Takes One Row Out, In The File Too, And It Does Not Come Back | P1 | **Passing** | `suites/history/` |
+| TC-HIS-074 | A File That Is Removed From The History Is Still On The Disk | P1 | **Passing** | `suites/history/` |
+| TC-HIS-075 | Save To Workspace Puts The Query In The Box And Opens The Save Window With It | P1 | **Passing** | `suites/history/` |
+| TC-HIS-076 | Save At The Foot Opens The Same Window, And Escape Saves Nothing | P2 | **Passing** | `suites/history/` |
+| TC-HIS-077 | A Right Click Picks The Row It Is On, And The Menu Is Closed By Escape Without Doing Anything | P2 | **Passing** | `suites/history/` |
+| TC-HIS-078 | What Was In The Box Before A Query Was Opened Is One Ctrl+Down Away | P1 | **Passing** | `suites/history/` |
+| TC-HIS-079 | With A Tool In Front Open Opens A File On Its Page, And A Query On The Json Query Tab | P1 | **Passing** | `suites/history/` |
+| TC-HIS-090 | Ctrl+Up Goes Back Query By Query, Ctrl+Down Comes Forward Again, And The Draft Is At The End | P1 | **Passing** | `suites/history/` |
+| TC-HIS-091 | The Keys Work While The Pane Is Not Shown | P1 | **Passing** | `suites/history/` |
+| TC-HIS-092 | The Keys Work With An Empty Box, Which Comes Back Empty | P2 | **Passing** | `suites/history/` |
+| TC-HIS-093 | A Query That Has Just Run Is Not Stepped To Again: The First Step Is The One Before It | P1 | **Passing** | `suites/history/` |
+| TC-HIS-094 | A Query That Is Changed After A Step Is A New Draft | P1 | **Passing** | `suites/history/` |
+| TC-HIS-095 | A Step Does Not Run The Query, And Ctrl+Enter Runs The One That Is Stepped To | P1 | **Passing** | `suites/history/` |
+| TC-HIS-096 | A Step Brings The Language Of The Query, And The Draft Its Own | P1 | **Passing** | `suites/history/` |
+| TC-HIS-097 | The Plain Arrows Move The Cursor In A Query Of More Lines, As They Did | P1 | **Passing** | `suites/history/` |
+| TC-HIS-098 | The Keys Do Nothing While The Keyboard Is Elsewhere | P1 | **Passing** | `suites/history/` |
+| TC-HIS-099 | The Cursor Is At The End Of The Query That Is Stepped To | P2 | **Passing** | `suites/history/` |
+| TC-HIS-100 | A Step With No History Leaves The Box As It Is | P2 | **Passing** | `suites/history/` |
+| TC-HIS-101 | A Step With The List Of Suggestions Open Closes It And Puts The Query In | P2 | **Passing** | `suites/history/` |
+| TC-HIS-102 | The Keys Work In The Query Pane's Own Window | P2 | **Passing** | `suites/history/` |
+| TC-HIS-110 | A Query Carried Onto The Query Pane Lights It, Is Said, And Is Put In The Box And Not Run | P1 | **Passing** | `suites/history/` |
+| TC-HIS-111 | A File Carried Onto The Source Panel Is Opened, And On The Source's Row As Well | P1 | **Passing** | `suites/history/` |
+| TC-HIS-112 | A Web Address Is Loaded Where A File Is Opened, And Is Not Asked For Before It Is Let Go | P1 | **Passing** | `suites/history/` |
+| TC-HIS-113 | A Query Is Not Put Down On The Source, Nor A File On The Query Pane, Nor Either On The Results | P1 | **Passing** | `suites/history/` |
+| TC-HIS-114 | Escape While A Row Is Carried Puts It Down: Letting Go Afterwards Does Nothing | P1 | **Passing** | `suites/history/` |
+| TC-HIS-115 | A Row That Is Carried Away And Back On The List Is Put Down As It Was | P2 | **Passing** | `suites/history/` |
+| TC-HIS-116 | A Long Query Is Its Beginning Beside The Pointer, And Whole In The Box | P2 | **Passing** | `suites/history/` |
+| TC-HIS-117 | A File Is Put In The Box Of A Tool's Page That It Is Let Go On, And In No Other | P1 | **Passing** | `suites/history/` |
+| TC-HIS-118 | A Query Let Go On A Tool's Page Is Opened On The Json Query Tab | P2 | **Passing** | `suites/history/` |
+| TC-HIS-119 | A Press And A Small Move On A Row Is Not A Double Click, And A Carried Row Stays In The List | P2 | **Passing** | `suites/history/` |
+| TC-HIS-130 | Nothing Is Written Unless It Is Asked For, And The History Is Gone When The App Is Started Again | P1 | **Passing** | `suites/history/` |
+| TC-HIS-131 | Remember In The Menu Writes What Is There Already, And The Next Start Has It | P1 | **Passing** | `suites/history/` |
+| TC-HIS-132 | Turned Off Again The File Is Deleted, And The List Stays Until The App Closes | P1 | **Passing** | `suites/history/` |
+| TC-HIS-133 | The File Can Be Read By Its User Only | P1 | **Passing** | `suites/history/` |
+| TC-HIS-134 | A Web Address With A Password Or Parameters Is In The List And Never In The File | P1 | **Passing** | `suites/history/` |
+| TC-HIS-135 | Clear Asks First, And Cancel Or Escape Leaves It All | P1 | **Passing** | `suites/history/` |
+| TC-HIS-136 | Clear Empties The List And Deletes The File, And What Is Run Afterwards Is Kept Again | P1 | **Passing** | `suites/history/` |
+| TC-HIS-137 | Clear Is Dim While There Is Nothing To Clear | P2 | **Passing** | `suites/history/` |
+| TC-HIS-138 | After A Clear Nothing Is Stepped To | P2 | **Passing** | `suites/history/` |
+| TC-HIS-139 | What Another Window Of The App Has Added Is Kept, And Shown With The Next Change | P1 | **Passing** | `suites/history/` |
+| TC-HIS-140 | What Another Window Of The App Has Removed Does Not Come Back | P1 | **Passing** | `suites/history/` |
+| TC-HIS-141 | A File That Is Damaged Is No Trouble: The App Starts, And Writes A New One | P1 | **Passing** | `suites/history/` |
+| TC-HIS-142 | An Entry That Is Not One Is Left Out And The Others Are Read | P2 | **Passing** | `suites/history/` |
+| TC-HIS-143 | A File Left From Before Is Not Read While Keeping Is Off, And Not Touched | P2 | **Passing** | `suites/history/` |
+| TC-HIS-144 | A Folder That Cannot Be Written In Is Said At The Foot, And The List Works On | P1 | **Passing** | `suites/history/` |
+| TC-HIS-145 | Settings Has The Same Tick: It Writes The File, And Deletes It | P1 | **Passing** | `suites/history/` |
+| TC-HIS-146 | Clear In Settings Asks And Clears, With The Pane Shown Or Not | P1 | **Passing** | `suites/history/` |
+| TC-HIS-147 | The Settings And The Pane Agree | P2 | **Passing** | `suites/history/` |
+| TC-HIS-160 | The Workspace And The History Are Both There, One At Each Side | P1 | **Passing** | `suites/history/` |
+| TC-HIS-161 | In A Window Narrower Than 1100 The Workspace Folds While The History Is Shown, And Comes Back | P1 | **Passing** | `suites/history/` |
+| TC-HIS-162 | In A Window Narrower Than 900 The Pane Is Its Strip, Which Says Why, And It Is Back With The Room | P1 | **Passing** | `suites/history/` |
+| TC-HIS-163 | Source And Results Keep Their Shares Of What Is Left When The Pane Opens And Closes | P1 | **Passing** | `suites/history/` |
+| TC-HIS-164 | The Query Pane In A Window Of Its Own Gets The Query That Is Opened | P2 | **Passing** | `suites/history/` |
+| TC-HIS-165 | With The Tools Docked The Pane Is Beside Every Page, With The Same Rows | P1 | **Passing** | `suites/history/` |
+| TC-HIS-166 | The Clock Shows And Hides The Pane In Front Of A Tool's Page | P2 | **Passing** | `suites/history/` |
+| TC-HIS-167 | The Build Without The MCP Server Has The Clock In The Plug's Place | P2 | **Passing** | `suites/history/` |
+| TC-HIS-168 | The Pane Can Be Dragged To Half Of The Window, And Beside The Workspace As Far As Leaves 400 Between Them | P2 | **Passing** | `suites/history/` |
+| TC-HIS-170 | Format Leaves The Text And How It Was To Be Written | P1 | **Passing** | `suites/history/` |
+| TC-HIS-171 | Diff Leaves Its Two Documents, The Left One First | P1 | **Passing** | `suites/history/` |
+| TC-HIS-172 | Patch Leaves The Document, The Patch And Which Kind It Is | P1 | **Passing** | `suites/history/` |
+| TC-HIS-173 | Validate Leaves The Document, The Schema And Whether Formats Are Checked, Valid Or Not | P1 | **Passing** | `suites/history/` |
+| TC-HIS-174 | Create Schema Leaves The Document, The Draft And Its Five Ticks | P1 | **Passing** | `suites/history/` |
+| TC-HIS-175 | Merge Leaves Its Files In Their Order And Its Filter | P1 | **Passing** | `suites/history/` |
+| TC-HIS-176 | What The Command Line Runs Is Remembered, Its Files By Their Whole Paths | P1 | **Passing** | `suites/history/` |
+| TC-HIS-177 | A File That Was Typed Over In Its Box Is Remembered As The Text It Was Made To Be | P1 | **Passing** | `suites/history/` |
+| TC-HIS-178 | The Open Document Is Remembered As Its File, In Every Box That Takes It | P1 | **Passing** | `suites/history/` |
+| TC-HIS-179 | An Open Document That Is No File Is Remembered As Its Text | P1 | **Passing** | `suites/history/` |
+| TC-HIS-180 | An Open Document Of Over 1 MB That Is No File Leaves Its Name And Not Its Text | P2 | **Passing** | `suites/history/` |
+| TC-HIS-181 | The Same Run Again Is One Entry, Which Goes To The Top | P1 | **Passing** | `suites/history/` |
+| TC-HIS-182 | A Run That Could Not Be Made Is Not Remembered, In Any Tool | P1 | **Passing** | `suites/history/` |
+| TC-HIS-183 | A Run That Is Cancelled Is Remembered, To Be Made Again Or Mended | P2 | **Passing** | `suites/history/` |
+| TC-HIS-184 | A Difference That Is Moved Is A Step Of A Comparison And Not Another Run, And Compare Afterwards Is One | P1 | **Passing** | `suites/history/` |
+| TC-HIS-185 | Swap And Compare Is Another Run, The Other Way Round | P2 | **Passing** | `suites/history/` |
+| TC-HIS-186 | A Schema That Was Created And Is Used In Validate Is Remembered As A Validation, With Its Text | P1 | **Passing** | `suites/history/` |
+| TC-HIS-187 | A Tool That Runs While The Pane Is Hidden Is Remembered And Listed When The Pane Is Shown | P1 | **Passing** | `suites/history/` |
+| TC-HIS-188 | With Nothing Kept A Run Is In The List Until The App Closes, And In No File | P1 | **Passing** | `suites/history/` |
+| TC-HIS-189 | A Text Is Remembered To The Letter: Its Lines, Its Spaces And Other Scripts | P1 | **Passing** | `suites/history/` |
+| TC-HIS-190 | What An Assistant Shows On A Tool's Page Is Remembered, And What It Works Out For Itself Is Not | P1 | **Passing** | `suites/history/` |
+| TC-HIS-191 | A Tool Is Not Among What Ctrl+Up Goes Through | P2 | **Passing** | `suites/history/` |
+| TC-HIS-200 | A Row Says What The Tool Ran On, How Its Page Was Set, And Which Tool It Was | P1 | **Passing** | `suites/history/` |
+| TC-HIS-201 | The Second Line Is The Name Of A Ready-Made Filter, And Each Way Of Writing | P2 | **Passing** | `suites/history/` |
+| TC-HIS-202 | A Long Text Of Many Lines Is Its Beginning On One Line, And The Tag Has Its Room | P2 | **Passing** | `suites/history/` |
+| TC-HIS-203 | The Foot Has The Run In Full: The Tool, How It Was Set, And Each Box By Its Name | P1 | **Passing** | `suites/history/` |
+| TC-HIS-204 | What Is Not Remembered Of A Run Is Said At The Foot And In Its Row | P2 | **Passing** | `suites/history/` |
+| TC-HIS-205 | The Chip Tools Leaves The Tools, And The Others Leave Them Out | P1 | **Passing** | `suites/history/` |
+| TC-HIS-206 | The Filter Finds A Run By Its Tool, Its Options, A Path And What Was Typed | P1 | **Passing** | `suites/history/` |
+| TC-HIS-207 | A Run Whose File Is Gone Is Dim And Names It, And Is As It Was When The File Is Back | P1 | **Passing** | `suites/history/` |
+| TC-HIS-208 | The Menu Of A Run Has Open, Run And Remove, And No Copy And No Save | P1 | **Passing** | `suites/history/` |
+| TC-HIS-209 | The Foot Of A Run Has Open And Run, And No Save | P2 | **Passing** | `suites/history/` |
+| TC-HIS-210 | Remove Takes One Run Out And Leaves The Others And Its Files | P1 | **Passing** | `suites/history/` |
+| TC-HIS-211 | Clear Takes The Runs Out With The Rest | P1 | **Passing** | `suites/history/` |
+| TC-HIS-212 | The Runs Are There Again The Next Time The App Is Started, And Can Be Opened | P1 | **Passing** | `suites/history/` |
+| TC-HIS-213 | A Run That The File Has Wrong Is Left Out, One Without Options Is As The Page Starts, And The Rest Is Read | P1 | **Passing** | `suites/history/` |
+| TC-HIS-214 | A Run Of Another Window Of The App Is Kept, And Shown With The Next Change | P2 | **Passing** | `suites/history/` |
+| TC-HIS-215 | The Tools Have 5,000 Of Their Own Beside The Queries And The Files | P2 | **Passing** | `suites/history/` |
+| TC-HIS-216 | The Rows Of The Tools Are Readable In The Light Theme | P2 | **Passing** | `suites/history/` |
+| TC-HIS-220 | A Double Click Puts Merge Back With Its Files And Its Filter | P1 | **Passing** | `suites/history/` |
+| TC-HIS-221 | A Double Click Puts Format Back With Its Text And How It Is Written | P1 | **Passing** | `suites/history/` |
+| TC-HIS-222 | A Double Click Puts Diff Back With Its File And Its Text, Each In Its Box | P1 | **Passing** | `suites/history/` |
+| TC-HIS-223 | A Double Click Puts Patch Back With Its Kind | P1 | **Passing** | `suites/history/` |
+| TC-HIS-224 | A Double Click Puts Validate Back With Formats Not Checked | P1 | **Passing** | `suites/history/` |
+| TC-HIS-225 | A Double Click Puts Create Schema Back With Its Draft And Its Ticks | P1 | **Passing** | `suites/history/` |
+| TC-HIS-226 | Run At The Foot Opens And Runs, In Every Tool | P1 | **Passing** | `suites/history/` |
+| TC-HIS-227 | Open At The Foot And In The Menu Do Not Run, And Run In The Menu Does | P1 | **Passing** | `suites/history/` |
+| TC-HIS-228 | One Click Only Picks A Run: No Page Comes, And The Query Box Is As It Was | P1 | **Passing** | `suites/history/` |
+| TC-HIS-229 | What Is On The Page Gives Way, Its Result And Its Options Too | P1 | **Passing** | `suites/history/` |
+| TC-HIS-230 | A File Is Read Again: What Is In It Now Is What Is Opened | P1 | **Passing** | `suites/history/` |
+| TC-HIS-231 | A File That Is Gone Leaves Its Box Empty And Says Why, And The Other Box Is As It Was | P1 | **Passing** | `suites/history/` |
+| TC-HIS-232 | A Text That Was Not Remembered Is Said In Its Box | P1 | **Passing** | `suites/history/` |
+| TC-HIS-233 | A Text Of Over 1 MB Is Held By Its Box And Runs As It Was | P2 | **Passing** | `suites/history/` |
+| TC-HIS-234 | A Run Comes To The Front Whatever Page Is, And Again After The Tools Were Closed | P1 | **Passing** | `suites/history/` |
+| TC-HIS-235 | A Run Carried Onto The Main View Opens In Its Tool, And Says So On The Way | P1 | **Passing** | `suites/history/` |
+| TC-HIS-236 | A Run Let Go On The Pane, Or After Escape, Opens Nothing | P2 | **Passing** | `suites/history/` |
+| TC-HIS-237 | A Run Is Carried Onto The Page Of Another Tool, And Its Own Comes | P2 | **Passing** | `suites/history/` |
+| TC-HIS-238 | The Open Document And The Query Are Left Alone By A Run That Is Opened Or Run | P1 | **Passing** | `suites/history/` |
+| TC-HIS-239 | A Merge With A File That Is Gone Is Opened With Its List, And Does Not Run | P2 | **Passing** | `suites/history/` |
+| TC-HIS-240 | A Row Is Opened And Run Again And Again Without A Change To What It Is | P2 | **Passing** | `suites/history/` |
+| TC-HIS-250 | The Settings Have The Largest History, 10 MB To Begin With, And Say How Much Is Used | P1 | **Passing** | `suites/history/` |
+| TC-HIS-251 | An Empty History Uses Nothing, And The Line Is Not There | P2 | **Passing** | `suites/history/` |
+| TC-HIS-252 | A Smaller Size Holds At Once: The Oldest Go And The Newest Stay, In The File And In The List | P1 | **Passing** | `suites/history/` |
+| TC-HIS-253 | The Size Is Kept From One Start To The Next, And Reset Puts 10 MB Back | P1 | **Passing** | `suites/history/` |
+| TC-HIS-254 | What Is Not A Size, Or Too Small, Is Refused And Takes Nothing Out | P1 | **Passing** | `suites/history/` |
+| TC-HIS-255 | Escape In The Box Puts Back What Was There | P2 | **Passing** | `suites/history/` |
+| TC-HIS-256 | The Oldest Go As New Ones Come, And The File Is Never Over Its Size | P1 | **Passing** | `suites/history/` |
+| TC-HIS-257 | What Is Pasted In A Tool Counts, And Pushes The Oldest Out | P1 | **Passing** | `suites/history/` |
+| TC-HIS-258 | A Text Of More Than A Quarter Of The Size Is Left Out And Named By How Long It Was, And Pushes Nothing Out | P1 | **Passing** | `suites/history/` |
+| TC-HIS-259 | A Query Of More Than A Quarter Of The Size Is Not Listed, And Runs | P2 | **Passing** | `suites/history/` |
+| TC-HIS-260 | A Size Made Smaller By Hand While The App Was Closed Holds When It Starts | P1 | **Passing** | `suites/history/` |
+| TC-HIS-261 | A History That Is Not Kept In A File Has The Same Size | P2 | **Passing** | `suites/history/` |
+| TC-HIS-262 | The Line Of The Pane Says On Hover Where It Is Kept And How Much Of The Size Is Taken, Once | P2 | **Passing** | `suites/history/` |
+| TC-HIS-263 | The Size Says What It Is For On Hover | P2 | **Passing** | `suites/history/` |
+| TC-HIS-264 | Restore Defaults Puts The Largest History Back With The Other Sizes | P2 | **Passing** | `suites/history/` |
+| TC-HIS-265 | A Clear Uses Nothing Again | P2 | **Passing** | `suites/history/` |
+| TC-HIS-270 | A New User Has Neither The Pane Nor The Strip, Nothing Is Kept, And The Clock Is Dim | P1 | **Passing** | `suites/history/` |
+| TC-HIS-271 | The Strip Is There Again The Next Time The App Is Started, And Its Arrow Opens The Pane | P1 | **Passing** | `suites/history/` |
+| TC-HIS-272 | The Clock Puts The Strip Away, And The Next Click Shows The Pane | P1 | **Passing** | `suites/history/` |
+| TC-HIS-273 | The Strip's Arrow And Its Clock Say What They Are | P2 | **Passing** | `suites/history/` |
+| TC-HIS-274 | What Runs While The Pane Is Folded Is In The List When It Is Opened | P1 | **Passing** | `suites/history/` |
+| TC-HIS-275 | The Results Have The Room That The Folded Pane Gives Back | P2 | **Passing** | `suites/history/` |
+| TC-HIS-276 | The Two Strips Are One At Each Side, And Each Opens Its Own | P1 | **Passing** | `suites/history/` |
+| TC-HIS-277 | The Strip Is Beside The Page Of Every Tool When The Tools Are Docked, And Opens The Pane There | P1 | **Passing** | `suites/history/` |
 
 ## Coverage summary
 

@@ -42,11 +42,11 @@ TC-WSP-249 A File From Anywhere Else Is Nobody's And The Row Forgets The Item It
     Close Jsonquery App
     Launch Workspace App
     Double Click Row    ${ROW_SCRATCH}
-    Wait Until Region Matches    @{WS_QUERY_ROW}    scratch\\.jq    timeout=4
+    Wait Until Region Matches    @{QUERY_ORIGIN}    scratch.?j[aqg]    timeout=4
     ${other}=    A Query File    other.jq    .other
     Drop Files On Window    ${DROP_X}    ${DROP_Y}    ${other}
     Query Box Should Hold    .other
-    Wait Until Keyword Succeeds    5x    0.5s    Region Should Not Contain Text    @{WS_QUERY_ROW}    scratch
+    Wait Until Keyword Succeeds    5x    0.5s    Region Should Not Contain Text    @{QUERY_ORIGIN}    scratch
 
 TC-WSP-250 A File That Ends .jq Dropped On The Window Is A jq Query In The Query Box
     [Documentation]    The text of the file is in the box, the jq engine is picked, and the Source is left as it was (empty):
@@ -289,7 +289,7 @@ TC-WSP-270 A File Let Go From The Workspace's Own Folder Is The Item The Box Cam
     Drop Files On Window    ${DROP_X}    ${DROP_Y}    ${folder}${/}Logs${/}logins.jmespath
     Query Box Should Hold    ${LOGINS_TEXT}
     Engine Chip Should Be Selected    jmespath
-    Wait Until Region Matches    @{WS_QUERY_ROW}    Logs +/ +logins\\.jm    timeout=4
+    Wait Until Region Matches    @{QUERY_ORIGIN}    Logs ?/ ?logins.?jm    timeout=4
     Move Mouse To    600    300
     ${before}=    Origin Label Right Edge
     Type In Query Box    [?no]
@@ -337,7 +337,7 @@ TC-WSP-289 A File From A Workspace That Is Reached Through A Link Is The Item Al
     Wait Until Keyword Succeeds    5x    0.5s    Region Should Contain Text    @{WS_LIST}    mine
     Drop Files On Window    ${DROP_X}    ${DROP_Y}    ${parent}${/}link${/}mine.jq
     Query Box Should Hold    .mine
-    Wait Until Region Matches    @{WS_QUERY_ROW}    mine\\.j[qa]    timeout=4
+    Wait Until Region Matches    @{QUERY_ORIGIN}    mine.?j[qa]    timeout=4
 
 TC-WSP-291 With A Document Loaded A Good Query File Takes The Message Away And The Document Stays
     [Documentation]    The message about a file that could not be used is in the status bar, after what it says of the document;

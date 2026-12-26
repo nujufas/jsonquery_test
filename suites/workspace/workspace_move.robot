@@ -292,7 +292,7 @@ TC-WSP-118 An Item That Was Opened Is Still Said To Be Where The Box Came From A
     Double Click Row    ${ROW_SCRATCH}
     Query Box Should Hold    ${SCRATCH_TEXT}
     Drag Row    ${ROW_SCRATCH}    ${ROW_LOGS}
-    Wait Until Region Matches    @{WS_QUERY_ROW}    Logs +/ +scratch    timeout=5
+    Wait Until Region Matches    @{QUERY_ORIGIN}    Logs ?/ ?scratch    timeout=5
 
 TC-WSP-119 A Folder That Is Open Is Open Where It Is Put Down
     [Tags]    p2

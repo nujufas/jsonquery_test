@@ -40,7 +40,7 @@ TC-WSP-271 A Query Carried Onto The Query Pane Lights It, Says What It Opens As,
     Query Box Should Hold    ${LOGINS_TEXT}
     Engine Chip Should Be Selected    jmespath
     Row Should Be Selected    ${ROW_LOGINS}
-    Wait Until Region Matches    @{WS_QUERY_ROW}    Logs +/ +logins\\.jm    timeout=4
+    Wait Until Region Matches    @{QUERY_ORIGIN}    Logs ?/ ?logins.?jm    timeout=4
     Workspace File Should Exist    Logs/logins.jmespath
     Workspace Files Should Not Have Changed    ${index}
 

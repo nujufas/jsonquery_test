@@ -22,7 +22,7 @@ in the **main** window as tabs —
 - the window is gone, and the page that was in front in it is the one in front now; a page keeps what it
   holds;
 - the **🗗** button in the status bar, left of the MCP server's button, which is beside the ⚙ (the status bar
-  reads, from the right, ⓘ 🌐 ⚙, the MCP button, 🗗 — and nothing of them on the row of tabs; the 🌐 is the
+  reads, from the right, ⓘ 🌐 ⚙, the MCP button, 🗗, the clock of the [history](28_history.md) — and nothing of them on the row of tabs; the 🌐 is the
   website's, [23_website.md](23_website.md), the MCP button the server's, [26_mcp_server.md](26_mcp_server.md);
   the regions of the docked Tools' status line end before the 🗗, `resources/docked_tools.py`), takes the
   Tools out into a window again, on the page that was in front, and is on every tab while the Tools are docked
@@ -128,8 +128,8 @@ Of the 648 cases that are not the dock's own, **619 run docked** (151 in the too
 - **`uses-tools`** is not a reason to leave a case out but a way to find the cases of other suites that the
   tools pass runs (`TC-DND-006` to `TC-DND-015`, `TC-HDR-010`);
 - **`undocked-only`**: the case is about the toolbar, the status bar or the settings file as they are with no tabs
-  (3 cases: TC-SET-003 and TC-SET-005 read that no settings file is written by a start, which a docked start does:
-  it writes `"tools": "docked"`; TC-WEB-001 reads that nothing is left of the ⚙, which docked is the 🗗's place —
+  (4 cases: TC-HIS-167 is of the build without the server, whose clock is in the plug's place; TC-SET-003 and TC-SET-005 read that no settings file is written by a start, which a docked start does:
+  it writes `"tools": "docked"`; TC-WEB-001 reads that nothing is left of the clock, which docked is somewhere else —
   TC-DOCK-006 reads the docked bar; the pane's button is at the other end of the bar, at the left, in both). Added where
   a docked pass showed it.
 

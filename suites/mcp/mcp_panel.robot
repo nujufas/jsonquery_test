@@ -30,16 +30,17 @@ ${SETTINGS_WINDOW}    JsonQuery — Settings
 *** Test Cases ***
 TC-MCP-001 The MCP Button Is Beside The Settings Button At The Right Of The Status Bar
     [Documentation]    From the right: ⓘ, 🌐, ⚙ where they are in the build without MCP, then the MCP button (a plug with
-    ...    "AI"), grey, and nothing left of it with the Tools in a window; the workspace's button is at the other end of
-    ...    the bar.
+    ...    "AI"), grey, the clock of the history, and nothing left of it with the Tools in a window; the workspace's button is
+    ...    at the other end of the bar.
     [Tags]    p1
     # The first app on a display that has just started draws its first frames late.
     Wait Until Keyword Succeeds    10x    0.3s    Something Should Be Drawn At    1181
     Something Should Be Drawn At    1152
     Something Should Be Drawn At    1123
     Something Should Be Drawn At    ${MCP_PLUG_X}
+    Something Should Be Drawn At    ${MCP_CLOCK_X}
     Something Should Be Drawn At    20
-    Nothing Should Be Drawn At    ${MCP_LEFT_OF_PLUG_X}
+    Nothing Should Be Drawn At    ${MCP_SPINNER_X}
     Plug Should Not Be Green
 
 TC-MCP-002 Hovering The Plug Says What It Is For And That A Click Sets It Up
@@ -335,8 +336,8 @@ TC-MCP-019 Without jsonquery-mcp Beside The App, Claude Desktop And QuickAI Are 
     Move Mouse To    ${MCP_CLAUDE_DESKTOP_X}    ${MCP_ADD_Y}
     Sleep    1.5s
     Wait Until Keyword Succeeds    6x    0.5s
-    ...    Region Should Contain Text    440    540    760    80    is not beside JsonQuery
-    Region Should Contain Text    440    540    760    80    each release
+    ...    Region Should Contain Text    440    540    760    80    needs jsonquery-mcp
+    Region Should Contain Text    440    540    760    80    Download it below
     ${text}=    Copy Configuration    ${MCP_CLAUDE_CODE_X}
     Should Start With    ${text}    claude mcp add
 
@@ -465,19 +466,23 @@ TC-MCP-027 A Request Without The Token, From A Web Page Or For Another Host Is R
     Should Be Equal As Integers    ${r}[status]    200
     Panel Line Should Say    No calls yet
 
-TC-MCP-028 A Spinner Turns Beside The Plug While An Assistant's Call Runs
-    [Documentation]    While a call is being answered something turns at the left of the 🔌 (where nothing is drawn
-    ...    otherwise), and it is gone when the answer has gone back.
+TC-MCP-028 A Spinner Turns Left Of The Buttons While An Assistant's Call Runs, And Moves None Of Them
+    [Documentation]    While a call is being answered something turns at the left of the status bar's buttons at the right
+    ...    (where nothing is drawn otherwise), the clock, the last of them, stays where it is, and it is gone when the
+    ...    answer has gone back.
     [Tags]    p2
     [Setup]    Launch Mcp App Serving    access=read
     Load Fixture Via Paste    [1]
-    Nothing Should Be Drawn At    ${MCP_LEFT_OF_PLUG_X}
+    Nothing Should Be Drawn At    ${MCP_SPINNER_X}
+    ${clock}=    Get Ink Bounds    1040    781    34    16    threshold=60
     ${call}=    Start Mcp Call    run_query    {"query": "[range(40000000)] | length", "timeout_ms": 60000}
-    Wait Until Keyword Succeeds    20x    0.25s    Something Should Be Drawn At    ${MCP_LEFT_OF_PLUG_X}
+    Wait Until Keyword Succeeds    20x    0.25s    Something Should Be Drawn At    ${MCP_SPINNER_X}
     Plug Should Be Green
+    ${while}=    Get Ink Bounds    1040    781    34    16    threshold=60
+    Should Be Equal    ${while}    ${clock}    msg=The clock moved: ${clock} to ${while}
     ${result}=    Wait For Mcp Call    ${call}    timeout=90
     Should Not Be True    ${result}[error]    msg=${result}[text]
-    Wait Until Keyword Succeeds    10x    0.3s    Nothing Should Be Drawn At    ${MCP_LEFT_OF_PLUG_X}
+    Wait Until Keyword Succeeds    10x    0.3s    Nothing Should Be Drawn At    ${MCP_SPINNER_X}
 
 TC-MCP-029 Closing The App Stops The Server
     [Tags]    p2
@@ -517,7 +522,8 @@ TC-MCP-031 With The Tools Docked The Button Stays Beside The Settings Button, Th
     Wait Until Mcp Server Answers    timeout=8    port=${MCP_PORT}
     Something Should Be Drawn At    ${MCP_PLUG_X}
     Something Should Be Drawn At    ${MCP_UNDOCK_X}
-    Nothing Should Be Drawn At    ${MCP_LEFT_OF_UNDOCK_X}
+    Something Should Be Drawn At    ${MCP_CLOCK_DOCKED_X}
+    Nothing Should Be Drawn At    ${MCP_LEFT_DOCKED_X}
     # Which is which, before anything is clicked (a click on the 🗗 would undock the Tools): an assistant's call turns
     # the button beside the ⚙ green, and the one left of it stays as it was.
     Make An Assistant Call
@@ -631,17 +637,19 @@ TC-MCP-037 QuickAI's Button Says Where Its Entry Goes And Where QuickAI Is
 
 TC-MCP-038 The Build Without MCP Has No MCP Button, And The Others Are Where They Always Are
     [Documentation]    The build of the _nomcp downloads (--no-default-features): ⓘ, 🌐 and ⚙ where they are in every build,
-    ...    nothing beside the ⚙, a click there opens nothing, and no mcp.json is written.
+    ...    the clock of the history beside the ⚙ and nothing left of it, a click there shows the history and no
+    ...    panel of a server, and no mcp.json is written.
     [Tags]    p1
     [Setup]    Launch Jsonquery App    build=nomcp
     Wait Until Keyword Succeeds    10x    0.3s    Something Should Be Drawn At    1181
     Something Should Be Drawn At    1152
     Something Should Be Drawn At    1123
-    Nothing Should Be Drawn At    ${MCP_PLUG_X}
-    Nothing Should Be Drawn At    ${MCP_LEFT_OF_PLUG_X}
+    Something Should Be Drawn At    ${MCP_PLUG_X}
+    Nothing Should Be Drawn At    ${MCP_CLOCK_X}
     Click At    ${MCP_PLUG_X}    ${MCP_BAR_Y}
     Sleep    0.6s
     Region Should Not Contain Text    @{MCP_TITLE_ROW}    MCP server
+    Region Should Contain Text    945    8    130    20    History
     ${home}=    App Home
     File Should Not Exist    ${home}${/}mcp.json
 
@@ -653,8 +661,15 @@ Token Should Have Changed
     Should Match Regexp    ${now}[token]    ^[0-9a-f]{64}$
 
 Launch Lonely Mcp App
+    [Documentation]    The panel of this build has a row more, `jsonquery-mcp` with Download and Install…, under the "Add
+    ...    to" buttons: what is above that row is 24 points higher than in the others.
     ${binary}=    Mcp Build Without Bridge
     Launch Mcp App    build=${binary}
+    Set Test Variable    @{MCP_TITLE_ROW}    712    429    394    24
+    Set Test Variable    ${MCP_START_Y}    441
+    Set Test Variable    ${MCP_ADD_Y}    534
+    Set Test Variable    ${MCP_ADD_Y2}    558
+    Set Test Variable    @{MCP_COPIED_AREA}    860    548    246    22
 
 Launch With Damaged Mcp Json
     &{files}=    Create Dictionary    mcp.json={"port": "seven", "access": "everything"}

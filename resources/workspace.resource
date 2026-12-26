@@ -101,7 +101,7 @@ ${WS_QUERY_X}             600
 ${WS_QUERY_Y}             80
 ${WS_RUN_X}               364
 ${WS_RUN_Y}               39
-${WS_QUERY_SAVE_X}        446
+${WS_QUERY_SAVE_X}        525
 ${WS_QUERY_SAVE_Y}        39
 @{WS_QUERY_ROW}           256    22     500    24
 # With the pane folded to its strip (26 wide) the main view starts at x=26.
@@ -109,7 +109,7 @@ ${WS_QUERY_SAVE_Y}        39
 # The paperclip of a row that has a sample.
 ${PAPERCLIP_X}            238
 # The label that says where the query in the box came from, after "Save…" in the Query row.
-@{QUERY_ORIGIN}           440    28     300    18
+@{QUERY_ORIGIN}           519    28     300    18
 @{WS_QUERY_TEXTBOX}       264    52     928    60
 ${WS_SOURCE_PASTE_X}      490
 ${WS_SOURCE_PASTE_Y}      400
@@ -120,9 +120,9 @@ ${WS_SOURCE_PASTE_Y}      400
 # A point in the middle of the Results, which is nothing that a row can be put on.
 ${WS_RESULTS_X}           960
 ${WS_RESULTS_Y}           400
-# The status line at the foot of the window, from the button at its left end to the ⚙ (it reaches the last 30 px: not
+# The status line at the foot of the window, from the button at its left end to the clock of the history pane (it reaches the last 30 px: not
 # moved when docked).
-@{WS_STATUS_LINE}         36     777    1050   23
+@{WS_STATUS_LINE}         36     777    975    23
 
 # ---- the windows the pane opens: at the top centre of the window (so not moved by the docked profile) -----
 # The suites' y is the window's own y plus WS_FORM_DY (0; -23 docked, where the library adds the row's 23).

@@ -14,13 +14,15 @@ Library           mcp_client.py
 
 *** Variables ***
 # The status bar, from the right: ⓘ 1181, 🌐 1152, ⚙ 1123, then the MCP button (a plug, 1083-1093, and "AI", 1095-1100),
-# beside the ⚙ whether the Tools are docked or not; docked, the 🗗 is left of it, at 1059, and nothing is left of that.
-# The spinner of a call that runs is at the button's left.
+# beside the ⚙ whether the Tools are docked or not; docked, the 🗗 is left of it, at 1059. The last is the clock of the history pane, at 1059 or,
+# docked, at 1030. The spinner of a call that runs is left of them all, so that it moves none of them.
 ${MCP_BAR_Y}              789
 ${MCP_PLUG_X}             1095
-${MCP_LEFT_OF_PLUG_X}     1066
+${MCP_CLOCK_X}            1059
+${MCP_SPINNER_X}          1028
 ${MCP_UNDOCK_X}           1059
-${MCP_LEFT_OF_UNDOCK_X}   1030
+${MCP_CLOCK_DOCKED_X}     1030
+${MCP_LEFT_DOCKED_X}      1000
 # What the button is drawn in while an assistant works with the app (the app's ON_COLOR: for a minute after its last
 # call), and the panel's red (tools' ERROR_COLOR).
 @{MCP_ON_COLOR}           46     160    67

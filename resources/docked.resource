@@ -20,17 +20,19 @@ ${DT_TAB_Y}          11
 # The status bar, y 778-800: the buttons from the right are the info, the website (the 🌐),
 # the settings, the MCP server's (a plug with "AI"), and the undock; at the left is the button of
 # the workspace pane, and the text of the page in front after it. The first four are where they are
-# with the Tools in a window too; the 🗗 is the one the docking adds, left of the MCP button.
+# with the Tools in a window too; the 🗗 is the one the docking adds, left of the MCP button. The last
+# is the clock of the history pane, left of the 🗗 (and in its place with the Tools in a window).
 ${SB_Y}              789
 ${SB_INFO_X}         1181
 ${SB_WEBSITE_X}      1152
 ${SB_SETTINGS_X}     1123
 ${SB_MCP_X}          1092
 ${SB_UNDOCK_X}       1059
+${SB_CLOCK_X}        1030
+${SB_LEFT_OF_CLOCK_X}    1001
 # The workspace's button is the first thing at the left end of the bar, whichever the tabs: it is where it is with
 # the Tools in a window, docked, and in front of a page. Between the text and the buttons at the right there is nothing.
 ${SB_WORKSPACE_X}    20
-${SB_LEFT_OF_UNDOCK_X}    1030
 
 *** Keywords ***
 Without Layout Shift

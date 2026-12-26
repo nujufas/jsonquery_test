@@ -27,14 +27,15 @@ ${MAIN_WINDOW}         JsonQuery
 # point; a click at 1152 is the 🌐's).
 ${GEAR_X}              1123
 ${GEAR_Y}              789
-# The Settings window (430x190 when it opens): the heading and, on its row, Restore
-# defaults; the one limit -- its name, the box and Reset; the Advanced header; and at
+# The Settings window (430x252 when it opens): the heading and, on its row, Restore
+# defaults; the one limit -- its name, the box and Reset; the Advanced header; the
+# History, with its box, the row of its size and its button (suites/history/history_settings.robot); and at
 # the foot where the settings are kept. Opened, Advanced has the other eight limits
-# in four groups (the window grows to 372 high for them), each a name, a box, Reset.
+# in four groups (the window grows to 394 high for them), each a name, a box, Reset.
 ${WIDTH}               430
 @{HEADING}             0      8      430    24
 # The foot of the window when it has just the line that names the file.
-@{FOOTER}              0      166    430    24
+@{FOOTER}              0      228    430    24
 ${BOX_X}               258
 ${RESET_X}             331
 ${RESTORE_X}           370
@@ -55,10 +56,10 @@ ${VALUE_Y}             268
 ${RESULT_Y}            290
 ${GATHER_Y}            312
 ${KEYS_Y}              334
-# How tall the window is when it opens (190), how tall it can be at most closed with
+# How tall the window is when it opens (252), how tall it can be at most closed with
 # nothing in the foot to make room for, and how tall it is at least with Advanced open.
-${OPENING_HEIGHT}      190
-${CLOSED_MOST}         230
+${OPENING_HEIGHT}      252
+${CLOSED_MOST}         262
 ${OPEN_LEAST}          300
 
 *** Keywords ***

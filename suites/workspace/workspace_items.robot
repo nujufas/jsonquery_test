@@ -26,7 +26,7 @@ TC-WSP-040 A Double Click On A Query Opens It In The Query Box In Its Language
     Row Should Be Selected    ${ROW_SCRATCH}
     Engine Chip Should Be Selected    jq
     Engine Chip Should Not Be Selected    jmespath
-    Wait Until Region Matches    @{WS_QUERY_ROW}    scratch\\.jq    timeout=4
+    Wait Until Region Matches    @{QUERY_ORIGIN}    scratch.?j[aqg]    timeout=4
 
 TC-WSP-041 A Query That Ends .jmespath Is Opened As JMESPath
     [Tags]    p1
@@ -34,7 +34,7 @@ TC-WSP-041 A Query That Ends .jmespath Is Opened As JMESPath
     Query Box Should Hold    ${LOGINS_TEXT}
     Engine Chip Should Be Selected    jmespath
     Engine Chip Should Not Be Selected    jq
-    Wait Until Region Matches    @{WS_QUERY_ROW}    Logs +/ +logins\\.jm    timeout=4
+    Wait Until Region Matches    @{QUERY_ORIGIN}    Logs ?/ ?logins.?jm    timeout=4
 
 TC-WSP-042 A JSONPath Query And A JSON Pointer Query Are Opened In Their Own Language
     [Tags]    p2

@@ -27,6 +27,10 @@ ${SETTINGS_WINDOW}    JsonQuery — Settings
 @{WORKING_TIP}        560    720    640    60
 @{QUICKAI_TIP}        440    560    760    110
 @{JINSON_TIP}        440    560    666    110
+# What the ⓘ in QuickAI, Jinson and JSON opens.
+${QUICKAI_SITE}       https://quickai.everybodyai.dev/
+${JINSON_SITE}        https://jinson.everybodyai.dev/
+${MCP_GUIDE}          https://github.com/nujufas/jsonquery_gui/blob/master/docs/mcp.md
 
 *** Test Cases ***
 TC-MCP-001 The MCP Button Is Beside The Settings Button At The Right Of The Status Bar
@@ -747,6 +751,72 @@ TC-MCP-132 Jinson's Entry Goes On Working After New Token And After The App Was 
     Start Mcp Server
     ${result}=    Bridge Tool Call    get_state    program=${program}    client=jinson
     Should Not Be True    ${result}[error]    msg=${result}[text]
+
+TC-MCP-133 The ⓘ In QuickAI, Jinson And JSON Opens Its Page, And Copies Nothing
+    [Documentation]    One page for a click: QuickAI's site, Jinson's site, the guide to the server. The clipboard is as it was,
+    ...    "Copied" is not said, and the panel stays open.
+    [Tags]    p1
+    Open Mcp Panel
+    Start Mcp Server From Panel
+    Set Clipboard    nothing was copied
+    Click At    ${MCP_QUICKAI_INFO_X}    ${MCP_ADD_Y2}
+    Opened Addresses Should Be    ${QUICKAI_SITE}
+    Click At    ${MCP_JINSON_INFO_X}    ${MCP_ADD_Y2}
+    Opened Addresses Should Be    ${QUICKAI_SITE}    ${JINSON_SITE}
+    Click At    ${MCP_JSON_INFO_X}    ${MCP_ADD_Y2}
+    Opened Addresses Should Be    ${QUICKAI_SITE}    ${JINSON_SITE}    ${MCP_GUIDE}
+    ${text}=    Get Clipboard
+    Should Be Equal    ${text}    nothing was copied
+    Region Should Not Contain Text    @{MCP_COPIED_AREA}    Copied
+    Region Should Contain Text    @{MCP_TITLE_ROW}    MCP server
+
+TC-MCP-134 The Rest Of Those Buttons Copies, Up To The ⓘ, And Opens Nothing
+    [Documentation]    A click at the left edge of the button, in the middle of it, and just before the ⓘ.
+    [Tags]    p1
+    Open Mcp Panel
+    Start Mcp Server From Panel
+    FOR    ${name}    ${left}    ${info}    IN
+    ...    QuickAI    779    ${MCP_QUICKAI_INFO_X}
+    ...    Jinson    854    ${MCP_JINSON_INFO_X}
+    ...    JSON    923    ${MCP_JSON_INFO_X}
+        ${middle}=    Evaluate    (int($left) + int($info)) // 2
+        ${before}=    Evaluate    int($info) - 11
+        FOR    ${x}    IN    ${left}    ${middle}    ${before}
+            ${text}=    Copy Configuration    ${x}    ${MCP_ADD_Y2}
+            Should Contain    ${text}    mcpServers    msg=${name}, at ${x}
+        END
+    END
+    Nothing Should Have Been Opened
+
+TC-MCP-135 The ⓘ Works In A Button That Is Greyed Out
+    [Documentation]    Without `jsonquery-mcp` beside the app QuickAI and Jinson copy nothing, but where to get them is one
+    ...    click away.
+    [Tags]    p2
+    [Setup]    Launch Lonely Mcp App
+    Open Mcp Panel
+    Set Clipboard    nothing was copied
+    Click At    ${MCP_QUICKAI_X}    ${MCP_ADD_Y2}
+    Click At    ${MCP_JINSON_X}    ${MCP_ADD_Y2}
+    Nothing Should Have Been Opened
+    Click At    ${MCP_QUICKAI_INFO_X}    ${MCP_ADD_Y2}
+    Opened Addresses Should Be    ${QUICKAI_SITE}
+    Click At    ${MCP_JINSON_INFO_X}    ${MCP_ADD_Y2}
+    Opened Addresses Should Be    ${QUICKAI_SITE}    ${JINSON_SITE}
+    ${text}=    Get Clipboard
+    Should Be Equal    ${text}    nothing was copied
+
+TC-MCP-136 Claude Code, Claude Desktop And VS Code Have No ⓘ: Their Right Ends Copy Too
+    [Tags]    p2
+    Open Mcp Panel
+    Start Mcp Server From Panel
+    FOR    ${x}    ${what}    IN
+    ...    851    claude mcp add
+    ...    958    mcpServers
+    ...    1022    servers
+        ${text}=    Copy Configuration    ${x}
+        Should Contain    ${text}    ${what}
+    END
+    Nothing Should Have Been Opened
 
 *** Keywords ***
 Token Should Have Changed

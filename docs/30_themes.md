@@ -54,4 +54,5 @@ beside "Save…", a hover that is elsewhere when docked, and one letter of a fil
 
 ## Not covered here
 
+- The title bar on a Wayland desktop: [31_wayland.md](31_wayland.md).
 - Which picture the button has: small drawings that OCR cannot read. A test of the app goes round by them.

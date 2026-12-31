@@ -192,6 +192,10 @@ says so).
 | TC-MCP-130 | The Buttons Are In Two Rows, Jinson Between QuickAI And JSON, All In The Panel | P2 |
 | TC-MCP-131 | Jinson, With The Program Its Entry Names, Reaches The App, Which Names It | P1 |
 | TC-MCP-132 | Jinson's Entry Goes On Working After New Token And After The App Was Started Again | P2 |
+| TC-MCP-133 | The ⓘ In QuickAI, Jinson And JSON Opens Its Page, And Copies Nothing | P1 |
+| TC-MCP-134 | The Rest Of Those Buttons Copies, Up To The ⓘ, And Opens Nothing | P1 |
+| TC-MCP-135 | The ⓘ Works In A Button That Is Greyed Out | P2 |
+| TC-MCP-136 | Claude Code, Claude Desktop And VS Code Have No ⓘ: Their Right Ends Copy Too | P2 |
 | TC-MCP-100 | format_json Gives The Document Formatted, And The Window Keeps What It Shows | P2 |
 | TC-MCP-101 | diff_documents Gives The Differences By Pointer, And Its Patch, Kept As last, Turns The Left Into The Right | P1 |
 | TC-MCP-102 | merge_documents Appends Or Merges Deep, And Keeps The Merge As last | P2 |

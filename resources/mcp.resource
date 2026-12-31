@@ -68,6 +68,7 @@ ${MCP_JSON_X}             940
 # The small ⓘ at the right end of QuickAI, Jinson and JSON, which opens a page.
 ${MCP_QUICKAI_INFO_X}     833
 ${MCP_JINSON_INFO_X}      903
+${MCP_JSON_INFO_X}        966
 ${MCP_START_WITH_X}       726
 ${MCP_START_WITH_Y}       603
 @{MCP_START_WITH_ROW}     712    592    394    22

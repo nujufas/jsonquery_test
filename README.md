@@ -6,7 +6,7 @@ browsing and querying large JSON files with jq, JSON Pointer, JSONPath and JMESP
 The suite starts the real application, clicks and types into it the way a person would, and reads the
 screen back with OCR, pixel checks and the clipboard. It is written with
 [Robot Framework](https://robotframework.org) and runs on a virtual X display of its own, so it never
-touches your desktop. Status (December 2026): **1657 test cases in 35 suites**, run with the app's Tools in a window of their own and again with them docked in the main window.
+touches your desktop. Status (December 2026): **1666 test cases in 36 suites**, run with the app's Tools in a window of their own and again with them docked in the main window.
 
 Beside the GUI suite is [performance/](performance/README.md), which does not use a display: it measures how fast the
 app's functions are, and how much memory they take, on files of up to a gigabyte at any revision of the app, and keeps the
@@ -46,6 +46,9 @@ Python virtual environment in `.venv/` and installs the dependencies; later runs
 ```sh
 sudo apt install xvfb fluxbox xdotool wmctrl xclip tesseract-ocr gnome-screenshot dbus-daemon python3-venv python3-tk python3-dev
 ```
+
+`weston` is optional: `suites/wayland/` runs the app on it, in a container if the machine has Docker and no Weston, and is
+skipped if it has neither.
 
 `run.sh` checks for the programs and prints the install command when one is missing (`dbus-daemon` is for the
 stand-in that answers the app's file dialogs, see [How it works](#how-it-works)). On a bare machine or in a
@@ -259,6 +262,7 @@ One directory per area of the app under `suites/`, each specified by a document 
 | `history` | the clock in the status bar and the pane at the right: what is remembered and what is not, its rows, filter and chips, opening, running, copying, saving and removing, rows carried to where they belong, Ctrl+Up and Ctrl+Down in the query box, `history.json` (when it is written, who may read it, what is never in it, two windows of the app), the room beside the workspace, the strip of the folded pane, how much it may take, and the six tools: what a run of each leaves, its row, and its page put back or run again | [28](docs/28_history.md) |
 | `auto_run` | the *Auto-run* icon beside Run: off until it is clicked, a query run as it is typed, what cannot be read yet, another document or language, a slow one and Cancel, what of it is put in the history, the query pane's own window | [29](docs/29_auto_run.md) |
 | `themes` | the four themes and the button that goes through them: their order, their colours (values, errors, tags, boxes, buttons), kept for the next start, in every window of the app | [30](docs/30_themes.md) |
+| `wayland` | the title bar the app draws itself on a Wayland desktop such as GNOME's: the colour of the window in Dim and Soft, in every window, following the button of the theme; on a Weston of the suite's own, and skipped where there is none | [31](docs/31_wayland.md) |
 | `workspace` | the button at the left end of the status bar and the pane at the left: the list (folders, tags, filter, chips, folding, width), the pictures of its buttons read as pixels, opening, renaming, copying and deleting an item, saving the query box, a schema, a patch or the Source, moving by dragging a row or by Move to, a query carried onto the Query pane, a query file dropped on the window (the language by the end of its name, the outline while it is held over, the errors), new folder, export, import and another folder, the buttons of Validate and Patch, the ids and SHA-256s that the workspace keeps and what is done to its folder behind the app's back, web addresses (`.url` items: their tag and chip, the address under the list, loading it from a server of the case's own, the Save window's fifth choice, the shapes of a shortcut that other programs write, and that they never have a sample), the light theme, other window sizes and wrong settings, a pane in a window of its own, the Tools docked (fourteen files) | [25](docs/25_workspace.md) |
 
 [11_error_and_edge_cases.md](docs/11_error_and_edge_cases.md) cross-references every error string in the app.

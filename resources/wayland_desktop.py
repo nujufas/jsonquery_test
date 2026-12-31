@@ -135,7 +135,20 @@ class wayland_desktop:
 
     @keyword("Launch App On Wayland")
     def launch_app_on_wayland(self, theme="dark"):
-        """Starts the app, maximized (so that its title bar is the top of the screen), in `theme`."""
+        """Starts the app, maximized (so that its title bar is the top of the screen), in `theme`.
+
+        Weston's software renderer now and then crashes as the window of the case before goes
+        (a segfault in libpixman, whichever app it was): the desktop is then started again."""
+        for _ in range(3):
+            self._launch_app(theme)
+            if self._procs[-1].poll() is None:
+                return
+            logger.warn("Weston crashed: starting the desktop and the app again")
+            self.stop_wayland_desktop()
+            self.start_wayland_desktop()
+        raise AssertionError("Weston crashed three times over")
+
+    def _launch_app(self, theme):
         library = BuiltIn().get_library_instance("AppLibrary")
         self._home = library._make_app_home()
         settings = {"theme": theme, "window": {"maximized": True}}

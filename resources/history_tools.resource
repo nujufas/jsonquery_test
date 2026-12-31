@@ -133,9 +133,10 @@ Page Should Not Have Run
     Page Status Should Not Match    ${HT_RAN}[${tool}]
 
 Make Files
-    [Documentation]    A folder of its own with these files (name=text), and its path.
+    [Documentation]    A folder of its own with these files (name=text), and its path: a short one,
+    ...    whatever TMPDIR is, as the foot of the pane shows it in full and in few lines.
     [Arguments]    &{files}
-    ${dir}=    Make Temp Directory
+    ${dir}=    Make Temp Directory    /tmp
     FOR    ${name}    ${text}    IN    &{files}
         Create File    ${dir}/${name}.json    ${text}
     END

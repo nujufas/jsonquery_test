@@ -2216,10 +2216,10 @@ class AppLibrary:
         return self._portal
 
     @keyword("Make Temp Directory")
-    def make_temp_directory(self):
+    def make_temp_directory(self, parent=None):
         """A new empty directory for files the app saves, removed when the display
-        stops. Returns its path."""
-        path = tempfile.mkdtemp(prefix="jq-test-")
+        stops. Returns its path. It is in `parent`, or where the run keeps such things."""
+        path = tempfile.mkdtemp(prefix="jq-test-", dir=parent)
         self._temp_dirs.append(path)
         return path
 

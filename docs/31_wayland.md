@@ -44,6 +44,11 @@ pass four times over since: letters typed and an Escape that a busy app reads at
 0.6.1 too; mended since, TC-AC-076), a notice that was gone before it was read (TC-WSP-152), an index read too soon (TC-WSP-153), "result(s)" read as "resulk(s)"
 (TC-FMT-026).
 
+On the final build (with the Escape mended), 8 lanes: 1665 of 1668. The three were TC-WAY-003 to 005, after Weston itself had crashed
+(a segfault in its libpixman as the window of the case before went; it does so with 0.6.1 too, about one run in ten). A launch that finds
+the desktop gone starts it again now, and says so in the log. With the Tools docked (`run_docked.sh`): 1389 of 1392; the three
+(TC-HIS-175, 183, 203) needed a short TMPDIR that is no link, and do not any more.
+
 ## Not covered here
 
 - What else differs on Wayland: a file cannot be dropped on the window (a gap in winit), and the ⚠ in the status bar that says so.

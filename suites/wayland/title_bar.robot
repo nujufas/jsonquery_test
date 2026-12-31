@@ -121,6 +121,10 @@ Window Should Be In
     Should Be Equal    ${colours}    ${{ [$colour] }}
 
 Title Should Be Readable
-    [Documentation]    Some pixel of it stands out from the bar by 4.5 to 1 or more.
+    [Documentation]    Some pixel of it stands out from the bar by 4.5 to 1 or more, once the
+    ...    window is the one in use: until then its title is fainter.
+    Wait Until Keyword Succeeds    5s    0.5s    Title Should Stand Out
+
+Title Should Stand Out
     ${contrast}=    Contrast In Wayland Region    @{TITLE}
     Should Be True    ${contrast} >= 4.5

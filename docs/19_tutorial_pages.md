@@ -163,12 +163,12 @@ the build without the server).
 
 | Tab | Topics and lessons |
 |---|---|
-| AI assistants | *Getting started*: What MCP is (MCP, and the server's 27 tools in groups), Start the server, Read or Edit · *Add it to an assistant*: Claude Code, Claude Desktop, VS Code, QuickAI, Other assistants · *Using it*: What to ask, Large documents |
+| AI assistants | *Getting started*: What MCP is (MCP, and the server's 27 tools in groups), Start the server, Read or Edit · *Add it to an assistant*: Claude Code, Claude Desktop, VS Code, QuickAI, Jinson, Other assistants · *Using it*: What to ask, Large documents |
 | General | *Command line*: Open a document as the app starts, Run a query as it opens, Open a tool, Help, the version, and mistakes · *Working with the app*: Keys, Big files, The Workspace, Read more |
 
 A lesson is a summary, links, commands (each in a box with a **Copy** button at its right, which puts it on the
 clipboard and says "Copied." in the status line), *Good to know* tips and pictures over their captions; nothing in it
-runs anything. Claude Code's lesson has a picture, VS Code's and QuickAI's two each. The status line of the AI
+runs anything. Claude Code's lesson has a picture, VS Code's, QuickAI's and Jinson's two each. The status line of the AI
 assistants tab begins with the server's icon (the plug with "AI", as the main window's status bar has it) and says it
 opens the server's panel; General's says what Copy does. The *Start the server* lesson shows the icon too, where it
 speaks of it, in place of words for it.
@@ -206,6 +206,11 @@ speaks of it, in place of words for it.
   "Generel" ("Gener"), the italic "9B" of the model "98"; a region with a picture in it reads little of the text beside
   it, so the QuickAI lesson's text is read above its pictures (`Lesson Text Above Its Pictures`); a caption's weak text
   (about 95 on 27) is not read in a strip that has the picture's frame or the next picture's edge in it.
+- **Jinson's lesson** (TC-TUT-095 to 104) is done as it says: the name it copies is the name the panel's *Jinson* button puts
+  its entry under, and the program and arguments of that entry, started as Jinson starts them (over stdin and stdout, the
+  handshake as `jinson`), answer the lesson's own question on a small shop's orders, and with Edit put a query in the
+  window. Jinson itself is not started. The lesson's words are read in the part of the window above its pictures
+  (`JINSON_WORDS`), which holds in a light theme too, where a picture is no brighter than the window.
 - A help lesson is short: its pager is right under it, and is found by the title of the lesson it goes to.
 
 | ID | Title | Priority |
@@ -230,8 +235,18 @@ speaks of it, in place of words for it.
 | TC-TUT-092 | Each Help Tab Keeps Its Lesson | P3 |
 | TC-TUT-093 | The Build Without The Server Has No AI Assistants Tab | P1 |
 | TC-TUT-094 | Every Tab Is In The Tutorial At Its Narrowest | P3 |
+| TC-TUT-095 | Jinson Is With The Other Assistants, After QuickAI | P1 |
+| TC-TUT-096 | The Jinson Lesson Says What Jinson Is, What It Costs And What To Mind, And Links To Its Site | P1 |
+| TC-TUT-097 | The Jinson Lesson's Copy Buttons Give The Name And The Question | P1 |
+| TC-TUT-098 | What The Jinson Lesson Says To Fill In Is What The Jinson Button Copies, And It Works | P1 |
+| TC-TUT-099 | With Edit Allowed Jinson's Query Is Put In The Window And Run, As The Lesson's Picture Says; With Read It Is Not | P2 |
+| TC-TUT-100 | Next And Previous Go From QuickAI To Jinson To Other Assistants And Back | P2 |
+| TC-TUT-101 | The Filter Finds Jinson By Its Name And By What Only It Says, And Nowhere Else | P2 |
+| TC-TUT-102 | The Build Without The Server Does Not Speak Of Jinson | P2 |
+| TC-TUT-103 | In The Tutorial At Its Narrowest The Jinson Lesson Is Whole: Its Link, Its Copy Buttons And Its Pictures | P3 |
+| TC-TUT-104 | The Jinson Lesson Can Be Read And Its Link Followed In Each Of The Four Themes | P3 |
 
-TC-TUT-080 waits for the Tools window (`window-only`); TC-TUT-083, 084 and 086 open the MCP panel, whose points are
+TC-TUT-080 waits for the Tools window (`window-only`); TC-TUT-083, 084, 086, 098 and 099 use the MCP panel, whose points are
 the undocked window's (`undocked-only`). TC-TUT-093 runs the build without the server, which `run.sh` now builds
 for a run that takes `suites/tutorial_pages/` in.
 

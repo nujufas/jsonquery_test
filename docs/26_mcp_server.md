@@ -18,8 +18,10 @@ download only) has a [Model Context Protocol](https://modelcontextprotocol.io) s
   first), **Allow** (Read, the default; Edit) and **Always allow** (greyed out with Read), **Answers** (the most an
   answer holds: 4, 8, 16, 24, 64 or 200 KB, 24 at first, with about how many tokens that is), **Add to** buttons that
   copy what adds the server to Claude Code, Claude Desktop, VS Code, QuickAI (the same `mcpServers` entry as Claude
-  Desktop's, for its MCP servers; its tooltip names quickai.everybodyai.dev) or any other assistant (JSON), **Start it
-  with JsonQuery**, who is connected, how many calls and the last five (a refused one in red), and **New token**;
+  Desktop's, for its MCP servers), Jinson (the same entry again, for its Settings, Extensions) or any other assistant
+  (JSON) — the small ⓘ inside the last three opens a page instead of copying: QuickAI's site, Jinson's site,
+  JsonQuery's own guide to its MCP server —, **Start it with JsonQuery**, who is connected, how many calls and the
+  last five (a refused one in red), and **New token**;
 - with Edit, a **question** over the main window before anything is deleted or replaced, written outside the
   workspace, or fetched from the web — Allow, Always allow (which ticks the panel's box), Don't allow, Escape — unless
   Always allow is ticked;
@@ -39,7 +41,7 @@ download only) has a [Model Context Protocol](https://modelcontextprotocol.io) s
   it is `large`, and the instructions of the handshake tell the model never to ask for all of one;
 - the server listens on 127.0.0.1 only, answers only with its token, refuses web pages and other hosts, and keeps its
   port, token, access and start-with-app in `mcp.json` beside `settings.json`, mode 600;
-- **`jsonquery-mcp`**, a program beside the app, is what Claude Desktop and QuickAI start: it answers the handshake
+- **`jsonquery-mcp`**, a program beside the app, is what Claude Desktop, QuickAI and Jinson start: it answers the handshake
   and the list of tools by itself and takes each call to the app, with the token of `mcp.json`;
 - the build without the server (`_nomcp`) has no button and writes no `mcp.json` (TC-MCP-038).
 
@@ -163,10 +165,10 @@ says so).
 | TC-MCP-013 | Going Back To Read Refuses The Next Call That Would Show | P2 |
 | TC-MCP-014 | Claude Code's Button Copies The Command That Adds The Server, With Its Token | P1 |
 | TC-MCP-015 | VS Code's And JSON's Buttons Copy Entries Of Type http With The Address And The Token | P1 |
-| TC-MCP-016 | Claude Desktop's And QuickAI's Buttons Copy What Starts jsonquery-mcp, With No Token | P1 |
+| TC-MCP-016 | Claude Desktop's, QuickAI's And Jinson's Buttons Copy What Starts jsonquery-mcp, With No Token | P1 |
 | TC-MCP-017 | What Claude Code's Command Holds Reaches The Server | P2 |
 | TC-MCP-018 | Copied Is Said At The End Of The Last Row For A Few Seconds, And Nothing Moves | P2 |
-| TC-MCP-019 | Without jsonquery-mcp Beside The App, Claude Desktop And QuickAI Are Greyed Out And Say Why | P1 |
+| TC-MCP-019 | Without jsonquery-mcp Beside The App, Claude Desktop, QuickAI And Jinson Are Greyed Out And Say Why | P1 |
 | TC-MCP-020 | Start It With JsonQuery Is Kept, And The Next Start Of The App Starts The Server | P1 |
 | TC-MCP-021 | Without It, The Next Start Leaves The Server Off, Even If It Ran When The App Was Closed | P1 |
 | TC-MCP-022 | The Panel Names The Assistant That Connected And Counts Its Calls | P1 |
@@ -186,6 +188,10 @@ says so).
 | TC-MCP-036 | A Minute After The Last Call The Button Is Grey Again, And The Next Call Turns It Green | P3 |
 | TC-MCP-037 | QuickAI's Button Says Where Its Entry Goes And Where QuickAI Is | P2 |
 | TC-MCP-038 | The Build Without MCP Has No MCP Button, And The Others Are Where They Always Are | P1 |
+| TC-MCP-039 | Jinson's Button Says Where Its Entry Goes And Where Jinson Is | P2 |
+| TC-MCP-130 | The Buttons Are In Two Rows, Jinson Between QuickAI And JSON, All In The Panel | P2 |
+| TC-MCP-131 | Jinson, With The Program Its Entry Names, Reaches The App, Which Names It | P1 |
+| TC-MCP-132 | Jinson's Entry Goes On Working After New Token And After The App Was Started Again | P2 |
 | TC-MCP-100 | format_json Gives The Document Formatted, And The Window Keeps What It Shows | P2 |
 | TC-MCP-101 | diff_documents Gives The Differences By Pointer, And Its Patch, Kept As last, Turns The Left Into The Right | P1 |
 | TC-MCP-102 | merge_documents Appends Or Merges Deep, And Keeps The Merge As last | P2 |

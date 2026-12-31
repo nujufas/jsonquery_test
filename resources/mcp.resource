@@ -62,8 +62,12 @@ ${MCP_CLAUDE_CODE_X}      815
 ${MCP_CLAUDE_DESKTOP_X}   913
 ${MCP_VS_CODE_X}          998
 ${MCP_QUICKAI_X}          800
-${MCP_JSON_X}             854
-@{MCP_COPIED_AREA}        860    572    246    22
+${MCP_JINSON_X}           873
+${MCP_JSON_X}             940
+@{MCP_COPIED_AREA}        980    572    126    22
+# The small ⓘ at the right end of QuickAI, Jinson and JSON, which opens a page.
+${MCP_QUICKAI_INFO_X}     833
+${MCP_JINSON_INFO_X}      903
 ${MCP_START_WITH_X}       726
 ${MCP_START_WITH_Y}       603
 @{MCP_START_WITH_ROW}     712    592    394    22

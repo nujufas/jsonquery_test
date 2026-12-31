@@ -26,6 +26,7 @@ ${SETTINGS_WINDOW}    JsonQuery — Settings
 # near the second row of Add to.
 @{WORKING_TIP}        560    720    640    60
 @{QUICKAI_TIP}        440    560    760    110
+@{JINSON_TIP}        440    560    666    110
 
 *** Test Cases ***
 TC-MCP-001 The MCP Button Is Beside The Settings Button At The Right Of The Status Bar
@@ -267,10 +268,11 @@ TC-MCP-015 VS Code's And JSON's Buttons Copy Entries Of Type http With The Addre
     Should Be Equal    ${entry}[url]    http://127.0.0.1:${MCP_PORT}/mcp
     Should Be Equal    ${entry}[headers][Authorization]    Bearer ${kept}[token]
 
-TC-MCP-016 Claude Desktop's And QuickAI's Buttons Copy What Starts jsonquery-mcp, With No Token
+TC-MCP-016 Claude Desktop's, QuickAI's And Jinson's Buttons Copy What Starts jsonquery-mcp, With No Token
     [Documentation]    The assistants that start their servers themselves are given `jsonquery-mcp`, beside the app,
     ...    which reads the token from mcp.json: what is copied for them has none. QuickAI's is the same mcpServers
-    ...    entry, which its MCP servers take as "the JSON of a server's instructions".
+    ...    entry, which its MCP servers take as "the JSON of a server's instructions"; Jinson's is too, and its user
+    ...    fills Jinson's form in from it.
     [Tags]    p1
     Open Mcp Panel
     Start Mcp Server From Panel
@@ -289,6 +291,8 @@ TC-MCP-016 Claude Desktop's And QuickAI's Buttons Copy What Starts jsonquery-mcp
     Should Be Empty    ${entry}[args]
     Should Not Contain    ${text}    ${kept}[token]
     Should Not Contain    ${text}    --mcp-servers-json
+    ${text}=    Copy Configuration    ${MCP_JINSON_X}    ${MCP_ADD_Y2}
+    Should Be Equal    ${text}    ${desktop}
 
 TC-MCP-017 What Claude Code's Command Holds Reaches The Server
     [Documentation]    The address and the header of the copied command are the server's: an assistant that uses them
@@ -320,7 +324,7 @@ TC-MCP-018 Copied Is Said At The End Of The Last Row For A Few Seconds, And Noth
     Region Should Not Contain Text    @{MCP_COPIED_AREA}    Copied
     Region Should Contain Text    @{MCP_TITLE_ROW}    Stop
 
-TC-MCP-019 Without jsonquery-mcp Beside The App, Claude Desktop And QuickAI Are Greyed Out And Say Why
+TC-MCP-019 Without jsonquery-mcp Beside The App, Claude Desktop, QuickAI And Jinson Are Greyed Out And Say Why
     [Documentation]    An app whose folder has no `jsonquery-mcp` cannot hand it to the assistants that start it: their
     ...    buttons are dim, copy nothing, and say on hover where the program comes from; the others still copy.
     [Tags]    p1
@@ -330,6 +334,7 @@ TC-MCP-019 Without jsonquery-mcp Beside The App, Claude Desktop And QuickAI Are 
     Set Clipboard    nothing was copied
     Click At    ${MCP_CLAUDE_DESKTOP_X}    ${MCP_ADD_Y}
     Click At    ${MCP_QUICKAI_X}    ${MCP_ADD_Y2}
+    Click At    ${MCP_JINSON_X}    ${MCP_ADD_Y2}
     Sleep    0.5s
     ${text}=    Get Clipboard
     Should Be Equal    ${text}    nothing was copied
@@ -338,6 +343,10 @@ TC-MCP-019 Without jsonquery-mcp Beside The App, Claude Desktop And QuickAI Are 
     Wait Until Keyword Succeeds    6x    0.5s
     ...    Region Should Contain Text    440    540    760    80    needs jsonquery-mcp
     Region Should Contain Text    440    540    760    80    Download it below
+    Move Mouse To    ${MCP_JINSON_X}    ${MCP_ADD_Y2}
+    Sleep    1.5s
+    Wait Until Keyword Succeeds    6x    0.5s
+    ...    Region Should Contain Text    440    564    760    80    needs jsonquery-mcp
     ${text}=    Copy Configuration    ${MCP_CLAUDE_CODE_X}
     Should Start With    ${text}    claude mcp add
 
@@ -623,7 +632,8 @@ TC-MCP-036 A Minute After The Last Call The Button Is Grey Again, And The Next C
     Plug Should Be Green
 
 TC-MCP-037 QuickAI's Button Says Where Its Entry Goes And Where QuickAI Is
-    [Documentation]    On hover: the entry is pasted in QuickAI's MCP servers, and QuickAI is at quickai.everybodyai.dev.
+    [Documentation]    On hover: the entry is pasted in QuickAI's MCP servers, and, on its ⓘ, QuickAI is at
+    ...    quickai.everybodyai.dev.
     [Tags]    p2
     Open Mcp Panel
     Start Mcp Server From Panel
@@ -633,7 +643,11 @@ TC-MCP-037 QuickAI's Button Says Where Its Entry Goes And Where QuickAI Is
     ...    Region Should Contain Text    @{QUICKAI_TIP}    paste in
     # (OCR reads the I of "QuickAI's" as an l: the words around it are read.)
     Region Should Contain Text    @{QUICKAI_TIP}    MCP servers
-    Region Should Contain Text    @{QUICKAI_TIP}    quickai.everybodyai.dev
+    Move Mouse To    ${MCP_QUICKAI_INFO_X}    ${MCP_ADD_Y2}
+    Sleep    1.5s
+    Wait Until Keyword Succeeds    6x    0.5s
+    ...    Region Should Contain Text    @{QUICKAI_TIP}    quickai.everybodyai.dev
+    Region Should Not Contain Text    @{QUICKAI_TIP}    paste in
 
 TC-MCP-038 The Build Without MCP Has No MCP Button, And The Others Are Where They Always Are
     [Documentation]    The build of the _nomcp downloads (--no-default-features): ⓘ, 🌐 and ⚙ where they are in every build,
@@ -653,12 +667,101 @@ TC-MCP-038 The Build Without MCP Has No MCP Button, And The Others Are Where The
     ${home}=    App Home
     File Should Not Exist    ${home}${/}mcp.json
 
+TC-MCP-039 Jinson's Button Says Where Its Entry Goes And Where Jinson Is
+    [Documentation]    On hover: the entry is for Jinson's Settings, Extensions, Add an extension, and, on its ⓘ, Jinson is at
+    ...    jinson.everybodyai.dev (jinson.dev is somebody else's).
+    [Tags]    p2
+    Open Mcp Panel
+    Start Mcp Server From Panel
+    Move Mouse To    ${MCP_JINSON_X}    ${MCP_ADD_Y2}
+    Sleep    1.5s
+    Wait Until Keyword Succeeds    6x    0.5s
+    ...    Region Should Contain Text    @{JINSON_TIP}    Copy the entry for Jinson
+    Region Should Contain Text    @{JINSON_TIP}    Settings, Extensions, Add an extension
+    Move Mouse To    ${MCP_JINSON_INFO_X}    ${MCP_ADD_Y2}
+    Sleep    1.5s
+    Wait Until Keyword Succeeds    6x    0.5s
+    ...    Region Should Contain Text    @{JINSON_TIP}    jinson.everybodyai.dev
+    Region Should Not Contain Text    @{JINSON_TIP}    Copy the entry
+
+TC-MCP-130 The Buttons Are In Two Rows, Jinson Between QuickAI And JSON, All In The Panel
+    [Documentation]    Six buttons, three to a row, in the order of the help's lessons; the panel is as wide as it was and "Copied"
+    ...    still has its place after the last of them (TC-MCP-018).
+    [Tags]    p2
+    Open Mcp Panel
+    Start Mcp Server From Panel
+    ${code}=    Find Text In Region    @{MCP_ADD_ROWS}    Code
+    ${desktop}=    Find Text In Region    @{MCP_ADD_ROWS}    Desktop
+    ${vs}=    Find Text In Region    @{MCP_ADD_ROWS}    VS
+    ${jinson}=    Find Text In Region    @{MCP_ADD_ROWS}    Jinson
+    ${json}=    Find Text In Region    @{MCP_ADD_ROWS}    JSON
+    Should Be True    ${code}[0] < ${desktop}[0] < ${vs}[0]
+    Should Be True    ${MCP_QUICKAI_X} < ${jinson}[0] < ${json}[0] < 1106
+    Should Be True    abs(${jinson}[1] - ${json}[1]) <= 3 and ${jinson}[1] > ${code}[1] + 12
+    # each copies its own: no neighbour's entry
+    ${one}=    Copy Configuration    ${MCP_JINSON_X}    ${MCP_ADD_Y2}
+    ${other}=    Copy Configuration    ${MCP_JSON_X}    ${MCP_ADD_Y2}
+    Should Contain    ${one}    "command"
+    Should Not Contain    ${one}    "url"
+    Should Contain    ${other}    "url"
+    Should Not Contain    ${other}    "command"
+
+TC-MCP-131 Jinson, With The Program Its Entry Names, Reaches The App, Which Names It
+    [Documentation]    As Jinson does it: the program and the arguments of the copied entry are started, the handshake is made as
+    ...    `jinson`, and the tools are listed and called over stdin and stdout. The panel says who is connected, and
+    ...    the button is green.
+    [Tags]    p1
+    Load Fixture Via Paste    ${{ open($PEOPLE_FIXTURE).read() }}
+    Open Mcp Panel
+    Start Mcp Server From Panel
+    ${program}=    Program Of Jinson's Entry
+    ${init}=    Bridge Initialize Message    id=1    client=jinson
+    ${replies}=    Bridge Exchange    ${init}    {"jsonrpc": "2.0", "method": "notifications/initialized"}
+    ...    {"jsonrpc": "2.0", "id": 2, "method": "tools/list"}    program=${program}
+    ${names}=    Evaluate    [tool['name'] for tool in $replies[1]['result']['tools']]
+    Length Should Be    ${names}    27
+    ${result}=    Bridge Tool Call    run_query    {"query": "length"}    program=${program}    client=jinson
+    Should Not Be True    ${result}[error]    msg=${result}[text]
+    Panel Line Should Say    Connected: jinson 1.0
+    Call Row Should Say    1    run_query
+    Plug Should Be Green
+
+TC-MCP-132 Jinson's Entry Goes On Working After New Token And After The App Was Started Again
+    [Documentation]    The entry has no token and no address in it, so nothing is to be changed in Jinson when they change.
+    [Tags]    p2
+    Open Mcp Panel
+    Start Mcp Server From Panel
+    ${program}=    Program Of Jinson's Entry
+    ${before}=    Mcp Settings
+    Click At    ${MCP_NEW_TOKEN_X}    ${MCP_NEW_TOKEN_Y}
+    Wait Until Keyword Succeeds    10x    0.3s    Token Should Have Changed    ${before}[token]
+    Wait Until Mcp Server Answers    timeout=5    port=${MCP_PORT}
+    ${result}=    Bridge Tool Call    get_state    program=${program}    client=jinson
+    Should Not Be True    ${result}[error]    msg=${result}[text]
+    ${home}=    App Home
+    Close Jsonquery App    keep_home=${True}
+    ${result}=    Bridge Tool Call    get_state    home=${home}    program=${program}    client=jinson
+    Should Be True    ${result}[error]
+    Should Contain    ${result}[text]    is not running
+    Launch Jsonquery App    keep_home=${True}
+    Start Mcp Server
+    ${result}=    Bridge Tool Call    get_state    program=${program}    client=jinson
+    Should Not Be True    ${result}[error]    msg=${result}[text]
+
 *** Keywords ***
 Token Should Have Changed
     [Arguments]    ${before}
     ${now}=    Mcp Settings
     Should Not Be Equal    ${now}[token]    ${before}
     Should Match Regexp    ${now}[token]    ^[0-9a-f]{64}$
+
+Program Of Jinson's Entry
+    [Documentation]    Presses the panel's Jinson button and returns what the entry starts: the program, then its arguments.
+    ${text}=    Copy Configuration    ${MCP_JINSON_X}    ${MCP_ADD_Y2}
+    ${entry}=    Evaluate    json.loads($text)['mcpServers']['jsonquery']    modules=json
+    ${program}=    Evaluate    [$entry['command'], *$entry['args']]
+    Move Mouse To    ${MCP_OUTSIDE_X}    ${MCP_OUTSIDE_Y}
+    RETURN    ${program}
 
 Launch Lonely Mcp App
     [Documentation]    The panel of this build has a row more, `jsonquery-mcp` with Download and Install…, under the "Add
@@ -669,7 +772,7 @@ Launch Lonely Mcp App
     Set Test Variable    ${MCP_START_Y}    441
     Set Test Variable    ${MCP_ADD_Y}    534
     Set Test Variable    ${MCP_ADD_Y2}    558
-    Set Test Variable    @{MCP_COPIED_AREA}    860    548    246    22
+    Set Test Variable    @{MCP_COPIED_AREA}    980    548    126    22
 
 Launch With Damaged Mcp Json
     &{files}=    Create Dictionary    mcp.json={"port": "seven", "access": "everything"}

@@ -523,11 +523,12 @@ class mcp_client:
         return os.path.realpath(os.path.join(os.path.dirname(app_binary), BRIDGE_NAME))
 
     @keyword("Bridge Exchange")
-    def bridge_exchange(self, *messages, home=None, timeout=30, environment=None):
+    def bridge_exchange(self, *messages, home=None, timeout=30, environment=None, program=None):
         """Starts `jsonquery-mcp` as an assistant does (no arguments, the app's settings folder
         in JSONQUERY_HOME: the running app's, or `home`), writes each message (a dictionary,
         or JSON text) as a line, and reads one line back for each that has an id. Returns the
-        replies, parsed, in the order they came; the bridge's stderr is logged."""
+        replies, parsed, in the order they came; the bridge's stderr is logged. `program` is a
+        list, the program and its arguments, to start in its place: what an assistant was given."""
         lines = []
         expected = 0
         for message in messages:
@@ -542,7 +543,7 @@ class mcp_client:
         }
         env.update({str(k): str(v) for k, v in dict(environment or {}).items()})
         process = subprocess.Popen(
-            [self.bridge_path()],
+            [str(word) for word in program] if program else [self.bridge_path()],
             stdin=subprocess.PIPE,
             stdout=subprocess.PIPE,
             stderr=subprocess.PIPE,
@@ -585,11 +586,14 @@ class mcp_client:
         return replies
 
     @keyword("Bridge Tool Call")
-    def bridge_tool_call(self, name, arguments=None, home=None, timeout=60):
-        """The handshake and one tools/call through `jsonquery-mcp`; returns what `Call Mcp
-        Tool` would (error, text, value)."""
+    def bridge_tool_call(
+        self, name, arguments=None, home=None, timeout=60, program=None, client="Robot over stdio"
+    ):
+        """The handshake, as an assistant called `client`, and one tools/call through
+        `jsonquery-mcp` (or `program`, see Bridge Exchange); returns what `Call Mcp Tool` would
+        (error, text, value)."""
         replies = self.bridge_exchange(
-            _initialize_message(1, "Robot over stdio"),
+            _initialize_message(1, str(client)),
             {"jsonrpc": "2.0", "method": "notifications/initialized"},
             {
                 "jsonrpc": "2.0",
@@ -599,6 +603,7 @@ class mcp_client:
             },
             home=home,
             timeout=timeout,
+            program=program,
         )
         reply = next(r for r in replies if r.get("id") == 2)
         if "error" in reply:

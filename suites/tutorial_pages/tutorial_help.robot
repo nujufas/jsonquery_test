@@ -33,6 +33,8 @@ ${TAB_GENERAL_NOMCP_X}    500
 @{STATUS_ICON}            4      703    22     16
 # The Copy buttons, at the right of each command's box.
 @{COPY_COLUMN}            960    130    80     570
+# The Jinson lesson down to its first picture, in the window as it opens.
+@{JINSON_WORDS}           278    128    750    366
 # What a link is drawn in (egui's dark hyperlink colour).
 @{LINK_COLOR}             90     170    255
 # The Tools window (900x580; see tools.resource, which cannot be taken in beside tutorial.resource): its
@@ -40,6 +42,9 @@ ${TAB_GENERAL_NOMCP_X}    500
 ${TOOLS_WINDOW}           JsonQuery — Tools
 @{TOOLS_STATUS_BAR}       0      558    900    22
 &{TOOL_TAB_X}             merge=48    format=140    diff=222    patch=302    validate=399    create=505
+# A small shop's orders, and what an assistant asked "which product do customers send back most" would run on them.
+${ORDERS}                 {"orders": [{"id": 1, "status": "returned", "items": ["dripper", "mug"]}, {"id": 2, "status": "sent", "items": ["mug"]}, {"id": 3, "status": "returned", "items": ["dripper"]}, {"id": 4, "status": "returned", "items": ["scale"]}]}
+&{RETURNED_MOST}          query=[.orders[] | select(.status == "returned") | .items[]] | group_by(.) | map({product: .[0], orders: length}) | max_by(.orders)
 ${THE_DOCS}               https://github.com/nujufas/jsonquery_gui/tree/master/docs
 ${COMMAND_LINE_DOC}       https://github.com/nujufas/jsonquery_gui/blob/master/docs/command-line.md
 ${MCP_DOC}                https://github.com/nujufas/jsonquery_gui/blob/master/docs/mcp.md
@@ -266,7 +271,7 @@ TC-TUT-086 The QuickAI Lesson's Numbers Are The Server's And The Panel's
     Should Contain    ${text}    of 8 KB
 
 TC-TUT-087 The Assistants' Lessons Show Their Pictures
-    [Documentation]    Claude Code's lesson has a picture, VS Code's and QuickAI's two each, each over its caption.
+    [Documentation]    Claude Code's lesson has a picture, VS Code's, QuickAI's and Jinson's two each, each over its caption.
     [Tags]    p2
     Launch Jsonquery App
     Show Help Lesson    AI assistants    in a terminal    Claude Code
@@ -277,6 +282,9 @@ TC-TUT-087 The Assistants' Lessons Show Their Pictures
     Show Lesson    Qwen    Quick
     Picture Should Be Above Caption    MCP servers: the entry
     Picture Should Be Above Caption    then, with Edit allowed
+    Show Lesson    Jinson    Jinson
+    Picture Should Be Above Caption    Extensions: JsonQuery filled in
+    Picture Should Be Above Caption    answers from the orders open
 
 TC-TUT-088 The Read More Links Open The Docs
     [Documentation]    Each link of "Read more" hands its page of the app's repository to the browser.
@@ -370,7 +378,203 @@ TC-TUT-094 Every Tab Is In The Tutorial At Its Narrowest
     Sleep    0.6s
     Lesson Heading Should Be    Open a document as the app starts
 
+TC-TUT-095 Jinson Is With The Other Assistants, After QuickAI
+    [Documentation]    The lessons of "Add it to an assistant", in the order of the panel's buttons, "Other assistants" last.
+    [Tags]    p1
+    Launch Jsonquery App
+    Show Help Tab    AI assistants
+    # (OCR reads "Add it" as one word at times)
+    Click Text In Region    @{LESSON_LIST}    an assistant
+    Sleep    0.6s
+    ${above}=    Set Variable    ${0}
+    FOR    ${lesson}    IN    Claude Code    Claude Desktop    VS Code    Quick    Jinson    Other assistants
+        ${at}=    Find Text In Region    @{LESSON_LIST}    ${lesson}
+        Should Be True    ${at}[1] > ${above}    msg=${lesson} is not under the one before it
+        ${above}=    Set Variable    ${at}[1]
+    END
+    Click Text In Region    @{LESSON_LIST}    Jinson
+    Sleep    0.8s
+    Lesson Heading Should Be    Jinson
+    Region Should Contain Text    @{LESSON_TOPIC}    Add it to an assistant
+
+TC-TUT-096 The Jinson Lesson Says What Jinson Is, What It Costs And What To Mind, And Links To Its Site
+    [Documentation]    An early version, free for personal use, partly tested on Windows and macOS, and not open source (so the
+    ...    lesson does not say it is). Its site is jinson.everybodyai.dev; jinson.dev is somebody else's.
+    [Tags]    p1
+    Launch Jsonquery App
+    Show Help Lesson    AI assistants    Jinson    Jinson
+    ${text}=    Read Region Text    @{JINSON_WORDS}
+    # (OCR reads AI as Al, and a small f as a capital one at times)
+    ${text}=    Evaluate    ' '.join($text.split()).lower().replace(' al ', ' ai ')
+    FOR    ${words}    IN    talk or type to    early version (alpha)    free for personal use    only partly tested
+    ...    read its disclaimer first    goes to the ai you chose
+        Should Contain    ${text}    ${words}
+    END
+    Should Not Match Regexp    ${text}    (?i)open.source
+    Should Not Match Regexp    ${text}    (?i)(^|[^.\\w])jinson\\.dev
+    ${links}=    Find Color Blocks    @{LESSON_BODY}    @{LINK_COLOR}    tolerance=12
+    Length Should Be    ${links}    1
+    Click At    ${links}[0][0]    ${links}[0][1]
+    Opened Addresses Should Be    https://jinson.everybodyai.dev/
+
+TC-TUT-097 The Jinson Lesson's Copy Buttons Give The Name And The Question
+    [Tags]    p1
+    Launch Jsonquery App
+    Show Help Lesson    AI assistants    Jinson    Jinson
+    @{copied}=    Copied Commands    2
+    Should Be Equal    ${copied}[0]    jsonquery
+    Should Be Equal    ${copied}[1]    In JsonQuery, which product do customers send back most, and how often?
+    Wait Until Region Contains Text    @{TUTORIAL_STATUS}    Copied    timeout=3
+
+TC-TUT-098 What The Jinson Lesson Says To Fill In Is What The Jinson Button Copies, And It Works
+    [Documentation]    The lesson's steps, done: the panel has the button it names; the entry it copies is under the name the
+    ...    lesson copies, with `command` and `args`; and the program with those arguments, started as Jinson starts
+    ...    it, answers from the open document.
+    [Tags]    p1    undocked-only
+    Launch Mcp App Serving    access=read    args=${{ [$DIR + '/orders.json'] }}
+    State When Loaded
+    Show Help Lesson    AI assistants    Jinson    Jinson
+    Words Of The Jinson Lesson Should Be Read    button copies an entry    Extensions    Add an extension
+    ${name}=    Copy Command    1
+    ${program}=    What The Jinson Button Copies    ${name}
+    ${bridge}=    Bridge Path
+    Should Be Equal    ${program}    ${{ [$bridge] }}
+    # the lesson's own question, as an assistant would work it out
+    ${result}=    Bridge Tool Call    run_query    ${RETURNED_MOST}    program=${program}    client=jinson
+    Should Not Be True    ${result}[error]    msg=${result}[text]
+    Should Be Equal    ${result}[value][items]    ${{ [{"product": "dripper", "orders": 2}] }}
+
+TC-TUT-099 With Edit Allowed Jinson's Query Is Put In The Window And Run, As The Lesson's Picture Says; With Read It Is Not
+    [Tags]    p2    undocked-only
+    Launch Mcp App Serving    access=read    args=${{ [$DIR + '/orders.json'] }}
+    State When Loaded
+    ${program}=    What The Jinson Button Copies    jsonquery
+    ${call}=    Set Variable    {"query": ".orders[] | select(.status == \\"returned\\")"}
+    ${refused}=    Bridge Tool Call    set_query    ${call}    program=${program}    client=jinson
+    Should Be True    ${refused}[error]
+    Should Contain    ${refused}[text]    allow "Edit"
+    ${state}=    Mcp Tool Should Succeed    get_state
+    Should Be Empty    ${state}[query][text]    msg=the refused query is in the window
+    Open Mcp Panel
+    Choose Access    edit
+    Close Mcp Panel
+    ${done}=    Bridge Tool Call    set_query    ${call}    program=${program}    client=jinson
+    Should Not Be True    ${done}[error]    msg=${done}[text]
+    Query Text Should Be    .orders[] | select(.status == "returned")
+    ${state}=    State With Results
+    Should Be Equal As Integers    ${state}[query][results][count]    3
+
+TC-TUT-100 Next And Previous Go From QuickAI To Jinson To Other Assistants And Back
+    [Tags]    p2
+    Launch Jsonquery App
+    Show Help Lesson    AI assistants    Qwen    Quick
+    Go To Next Lesson
+    Lesson Heading Should Be    Jinson
+    Go To Next Lesson
+    Lesson Heading Should Be    Other assistants
+    Click Text In Region    @{LESSON_BODY}    Jinson
+    Sleep    0.8s
+    Lesson Heading Should Be    Jinson
+    Go To Previous Lesson
+    Lesson Heading Should Be    Quick
+
+TC-TUT-101 The Filter Finds Jinson By Its Name And By What Only It Says, And Nowhere Else
+    [Tags]    p2
+    Launch Jsonquery App
+    Show Help Tab    AI assistants
+    FOR    ${words}    IN    Jinson    jinson    aloud    disclaimer
+        Filter Lessons    ${words}
+        Lesson List Should Show    Jinson
+        FOR    ${other}    IN    Claude    Quick    Other assistants    What MCP is
+            Lesson List Should Not Show    ${other}
+        END
+    END
+    Click At    ${TAB_GENERAL_X}    ${TAB_Y}
+    Sleep    0.6s
+    Filter Lessons    Jinson
+    Lesson List Should Not Show    Command line
+    Lesson List Should Not Show    Working with
+
+TC-TUT-102 The Build Without The Server Does Not Speak Of Jinson
+    [Documentation]    There is nothing for Jinson to connect to in it: General has no lesson that names it.
+    [Tags]    p2
+    Launch Jsonquery App    build=nomcp
+    Open Tutorial
+    Switch To Window    ${TUTORIAL_WINDOW}
+    Click At    ${TAB_GENERAL_NOMCP_X}    ${TAB_Y}
+    Sleep    0.6s
+    Lesson List Should Show    Command line
+    Filter Lessons    Jinson
+    Lesson List Should Not Show    Command line
+    Lesson List Should Not Show    Add it to
+
+TC-TUT-103 In The Tutorial At Its Narrowest The Jinson Lesson Is Whole: Its Link, Its Copy Buttons And Its Pictures
+    [Documentation]    At 720x460 the text takes more lines, and nothing is out of the window at its right.
+    [Tags]    p3
+    Launch Jsonquery App
+    Show Help Lesson    AI assistants    Jinson    Jinson
+    Resize Window    ${TUTORIAL_WINDOW}    720    460
+    Switch To Window    ${TUTORIAL_WINDOW}
+    Sleep    0.6s
+    ${links}=    Find Color Blocks    278    100    440    340    @{LINK_COLOR}    tolerance=12
+    Click At    ${links}[0][0]    ${links}[0][1]
+    Opened Addresses Should Be    https://jinson.everybodyai.dev/
+    ${button}=    Wait Until Keyword Succeeds    20x    0.2s    Copy Button In The Narrow Window
+    ${text}=    Press Copy At    ${button}[0]    ${button}[1]
+    Should Be Equal    ${text}    jsonquery
+    FOR    ${i}    IN RANGE    20
+        ${blocks}=    Find Bright Blocks    278    80    430    350    min_height=80
+        IF    $blocks    BREAK
+        Scroll At    500    300    -3
+        Sleep    0.4s
+    END
+    Should Not Be Empty    ${blocks}    msg=no picture is seen in the narrow window
+
+TC-TUT-104 The Jinson Lesson Can Be Read And Its Link Followed In Each Of The Four Themes
+    [Documentation]    The lesson is opened after the theme's button is pressed; what it says is read by OCR, and its link is
+    ...    pressed where the words of it are, as each theme has a colour of its own for links.
+    [Tags]    p3
+    Launch Jsonquery App
+    @{opened}=    Create List
+    FOR    ${theme}    IN    dark    dim    soft    light
+        Show Help Lesson    AI assistants    Jinson    Jinson
+        Words Of The Jinson Lesson Should Be Read    talk or type to    Good to know    free for personal use
+        Click Text In Region    @{JINSON_WORDS}    jinson.everybodyai
+        Append To List    ${opened}    https://jinson.everybodyai.dev/
+        Opened Addresses Should Be    @{opened}
+        Close Tutorial
+        Click Theme Button
+    END
+
 *** Keywords ***
+Words Of The Jinson Lesson Should Be Read
+    [Documentation]    Each of `phrases` is read in the lesson above its pictures (a region with a picture in it is read badly, and in a
+    ...    light theme a picture is not told from the window by its brightness).
+    [Arguments]    @{phrases}
+    Switch To Window    ${TUTORIAL_WINDOW}
+    FOR    ${phrase}    IN    @{phrases}
+        Wait Until Region Contains Text    @{JINSON_WORDS}    ${phrase}    timeout=5
+    END
+
+What The Jinson Button Copies
+    [Documentation]    Presses Jinson in the server's panel; returns the program its entry, under `name`, starts, with its arguments.
+    [Arguments]    ${name}
+    Switch To Main Window
+    Open Mcp Panel
+    ${text}=    Copy Configuration    ${MCP_JINSON_X}    ${MCP_ADD_Y2}
+    Close Mcp Panel
+    ${entry}=    Evaluate    json.loads($text)['mcpServers'][$name]    modules=json
+    ${program}=    Evaluate    [$entry['command'], *$entry['args']]
+    RETURN    ${program}
+
+Copy Button In The Narrow Window
+    [Documentation]    The first Copy at the right of the narrow window, the lesson scrolled down until it is seen.
+    Move Mouse To    150    400
+    ${buttons}=    Find All Text In Region    640    80    80    350    Copy
+    IF    not $buttons    Scroll At    500    300    -2
+    Should Not Be Empty    ${buttons}
+    RETURN    ${buttons}[0]
+
 Make The Files
     [Documentation]    The files the help's commands name, in a folder of their own that the app is started in.
     Start Test Display
@@ -388,6 +592,7 @@ Make The Files
     Create File    ${DIR}/a.json    [1]
     Create File    ${DIR}/b.json    [2]
     Create File    ${DIR}/c.json    [3]
+    Create File    ${DIR}/orders.json    ${ORDERS}
 
 Show Help Tab
     [Documentation]    The tutorial open on the help tab `tab` (General, or AI assistants).

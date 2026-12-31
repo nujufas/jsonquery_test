@@ -267,9 +267,10 @@ TC-WSP-152 Import Brings The Items In A New Folder Named For The Folder They Cam
     Workspace File Should Be    incoming/Reports/daily.sample.json    {"d": 1}
     Workspace File Should Be    incoming/checks.schema.json    {"type": "object"}
     Workspace File Should Not Exist    incoming/notes.txt
+    # (First: it is said for 8 seconds.)
+    Notice Should Say    Imported
     # (Reports is a folder in the new folder: shut)
     List Should Show    incoming    Reports    checks
-    Notice Should Say    Imported
     ${item}=    Workspace Item    incoming/Reports/daily.jq
     Should Match Regexp    ${item}[id]    ^[0-9a-f-]{36}$
 
@@ -281,8 +282,7 @@ TC-WSP-153 The Ids That Were Kept In The Folder Are The Ids Of The Items After T
     Open Import Form
     Type In Import Folder    ${incoming}
     Press Primary Button
-    Sleep    1.2s
-    ${daily}=    Workspace Item    exported/Reports/daily.jq
+    ${daily}=    Wait Until Keyword Succeeds    20x    0.5s    Workspace Item    exported/Reports/daily.jq
     ${checks}=    Workspace Item    exported/checks.schema.json
     Should Be Equal    ${daily}[id]    ${DAILY_ID}
     Should Be Equal    ${checks}[id]    ${CHECKS_ID}

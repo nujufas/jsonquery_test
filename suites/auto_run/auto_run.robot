@@ -290,6 +290,8 @@ Type In The Box
     Press Keys    ctrl    a
     Press Key    delete
     Type Text    ${text}    interval=0.03
+    # As a person does: letters and an Escape that a busy app reads at one go are an Escape, and the letters are lost.
+    Sleep    0.4s
     Press Key    escape
 
 Type More
@@ -298,6 +300,7 @@ Type More
     Click At    600    80
     Press Keys    ctrl    end
     Type Text    ${text}    interval=0.03
+    Sleep    0.4s
     Press Key    escape
 
 Results Should Show

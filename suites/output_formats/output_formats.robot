@@ -293,12 +293,13 @@ TC-FMT-026 A Long List Of Rows Is Cut Short In The Text View
     [Tags]    p2
     Load People
     Run Query    range(30) | [., "row"] | @csv
-    Status Bar Should Say    30 result    timeout=20
+    # (OCR reads "result(s)" as "resulk(s)" now and then.)
+    Status Bar Should Say    30 resu    timeout=20
     Show Results As Text
     Sleep    1s
     Region Should Not Contain Text    @{RESULTS_PANEL}    Expand
     Run Query    range(25000) | [., "row"] | @csv
-    Status Bar Should Say    25000 result    timeout=30
+    Status Bar Should Say    25000 resu    timeout=30
     Wait Until Region Contains Text    @{RESULTS_PANEL}    Expand    timeout=10
     Click Text In Region    @{RESULTS_PANEL}    Expand
     Wait Until Keyword Succeeds    30x    1s

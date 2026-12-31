@@ -39,6 +39,11 @@ An app cannot put a window of its own in front there: the case with two windows 
 
 2026-12-31: the 5 pass. On the released 0.6.1, whose bar is grey in every theme, TC-WAY-001, 003 and 004 fail.
 
+The whole suite the same day, on the release build of 0.6.2 in 6 lanes: 1662 of 1666. The four others were the cases, not the app, and
+pass four times over since: letters typed and an Escape that a busy app reads at one go (TC-AUT-001; the text box drops the letters, in
+0.6.1 too), a notice that was gone before it was read (TC-WSP-152), an index read too soon (TC-WSP-153), "result(s)" read as "resulk(s)"
+(TC-FMT-026).
+
 ## Not covered here
 
 - What else differs on Wayland: a file cannot be dropped on the window (a gap in winit), and the ⚠ in the status bar that says so.

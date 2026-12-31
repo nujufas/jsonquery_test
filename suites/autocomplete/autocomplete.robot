@@ -829,3 +829,17 @@ TC-AC-075 An At Sign Inside A String Offers Nothing
     Toggle Autocomplete
     Type Query Text    .name == "a@
     Suggest Popup Should Not Contain    @csv
+
+TC-AC-076 A Query Typed While The App Is Busy Is Kept When Escape Follows At Once
+    [Documentation]    The letters and the Escape reach the app together. The Escape
+    ...    used to take the keyboard from the box before the letters were read, and
+    ...    they were lost: `.[0`. With suggestions off, and on.
+    [Tags]    p2
+    Load People Fixture
+    Type Query Text    .[0
+    Type Text While The App Is Busy    ].name    escape
+    Query Text Should Be    .[0].name
+    Toggle Autocomplete
+    Type Query Text    .[1
+    Type Text While The App Is Busy    ].name    escape
+    Query Text Should Be    .[1].name

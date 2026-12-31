@@ -229,6 +229,14 @@ header (x 584, y 41 — under the row).
 Expected: the window closes, the main window has its layout back (the toolbar's
 `Source:` field is the only one).
 
+### TC-POP-026 — An address typed in the Source window while the app is busy is kept when Escape follows at once
+Priority: P3
+Steps: with Source out, type in its window's field and press Escape while the app
+is stopped, then let it go on.
+Expected: the field has what was typed. (egui drops the letters that come in one
+frame with an Escape; the app gives it the Escape a frame later, in every window.
+TC-AC-076 is the same in the query box.) Both fail on the build without that.
+
 **Mutation-checked** against the build of the commit before the Source row existed:
 TC-POP-011 (the dock icon is lower in this window), 016 to 020, 022, 024 and 025
 fail there; 021 and 023 hold in both layouts (they guard against the row spreading).

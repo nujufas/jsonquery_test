@@ -1322,6 +1322,20 @@ class AppLibrary:
     def type_text(self, text, interval=0.02):
         pyautogui.typewrite(text, interval=float(interval))
 
+    @keyword("Type Text While The App Is Busy")
+    def type_text_while_busy(self, text, *keys):
+        """Types `text`, then presses each of `keys`, while the app is stopped, and lets
+        it go on: it is given all of them at once, as after a moment of heavy work."""
+        self._app_proc.send_signal(signal.SIGSTOP)
+        try:
+            pyautogui.typewrite(text, interval=0.02)
+            for key in keys:
+                pyautogui.press(key)
+            time.sleep(0.2)
+        finally:
+            self._app_proc.send_signal(signal.SIGCONT)
+        time.sleep(0.8)
+
     @keyword("Press Keys")
     def press_keys(self, *keys):
         """E.g. `Press Keys    ctrl    enter` for Ctrl+Enter. Key names must

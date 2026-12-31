@@ -469,3 +469,20 @@ TC-POP-025 Docking The Source Pane Takes The Row With It
     Wait Until Window Closes    ${SOURCE_WINDOW}
     Wait For Main Layout
     Region Should Contain Text    @{TOOLBAR_ROW}    Source:
+
+TC-POP-026 An Address Typed In The Source Window While The App Is Busy Is Kept When Escape Follows At Once
+    [Documentation]    TC-AC-076 in a window other than the main one.
+    [Tags]    p3
+    Pop Out Source
+    Switch To Window    ${SOURCE_WINDOW}
+    Click At    ${WINDOW_FIELD_X}    ${WINDOW_ROW_Y}
+    Sleep    0.3s
+    Type Text While The App Is Busy    typed.json    escape
+    Set Clipboard    nothing was copied
+    Click At    ${WINDOW_FIELD_X}    ${WINDOW_ROW_Y}
+    Sleep    0.3s
+    Press Keys    ctrl    a
+    Press Keys    ctrl    c
+    Sleep    0.4s
+    ${text}=    Get Clipboard
+    Should Be Equal    ${text}    typed.json
